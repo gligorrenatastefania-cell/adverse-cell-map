@@ -93,8 +93,7 @@ print("\nTEST 5 - does the drug even reach the organ?")
 print("Expression says nothing about distribution. For the nervous system the")
 print("question is testable: keep only drugs whose chemistry suggests they cross")
 print("into the brain.\n")
-props = chembl.molecule_properties(CACHE) if hasattr(chembl, "molecule_properties") \
-    else json.load(open(os.path.join(CACHE, "drug_props.json")))
+props = chembl.molecule_properties(CACHE)
 
 
 def cns_score(p):

@@ -58,3 +58,14 @@ def atc_classes(cache_dir):
         json.dump({m["molecule_chembl_id"]: m.get("atc_classifications") or []
                    for m in mols}, open(p, "w"))
     return json.load(open(p))
+
+
+def molecule_properties(cache_dir):
+    """Physicochemical properties per drug, for the distribution test."""
+    p = os.path.join(cache_dir, "drug_props.json")
+    if not os.path.exists(p):
+        mols = _paginate("molecule", max_phase=4,
+                         only="molecule_chembl_id,molecule_properties")
+        json.dump({m["molecule_chembl_id"]: m.get("molecule_properties") or {}
+                   for m in mols}, open(p, "w"))
+    return json.load(open(p))
