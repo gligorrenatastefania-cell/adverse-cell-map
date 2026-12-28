@@ -1,0 +1,46 @@
+"""Organ definitions: atlas tissues on one side, adverse-event terms on the other."""
+
+ORGAN_TISSUES = {
+    "cardiac":     ["UBERON:0000948"],
+    "renal":       ["UBERON:0002113", "UBERON:0000056", "UBERON:0001255", "UBERON:0018707"],
+    "hepatic":     ["UBERON:0002107", "UBERON:0002110"],
+    "respiratory": ["UBERON:0002048", "UBERON:0000004", "UBERON:0000977"],
+    "gastro":      ["UBERON:0002108", "UBERON:0000059", "UBERON:0001155",
+                    "UBERON:0000945", "UBERON:0000160", "UBERON:0001043"],
+    "neuro":       ["UBERON:0000955", "UBERON:0002240", "UBERON:0001016",
+                    "UBERON:0000010", "UBERON:0001851"],
+    "skin":        ["UBERON:0002097", "UBERON:0000403"],
+    "ocular":      ["UBERON:0000970", "UBERON:0001032"],
+    "muscular":    ["UBERON:0001015", "UBERON:8480009"],
+    "haematologic": ["UBERON:0000178", "UBERON:0002371", "UBERON:0002106"],
+    "endocrine":   ["UBERON:0002368", "UBERON:0002369", "UBERON:0001264"],
+}
+
+# MedDRA preferred terms are matched by substring; lists kept deliberately narrow,
+# so that a term counts for one organ only.
+ORGAN_TERMS = {
+    "cardiac": ["CARDIAC", "TACHYCARDIA", "BRADYCARDIA", "ATRIAL FIBRILLATION",
+                "MYOCARDIAL", "ANGINA", "ELECTROCARDIOGRAM QT", "PALPITATIONS",
+                "ARRHYTHMIA", "HEART RATE", "VENTRICULAR"],
+    "renal": ["RENAL", "NEPHR", "KIDNEY", "CREATININE", "OLIGURIA", "PROTEINURIA",
+              "HAEMATURIA", "URINARY RETENTION"],
+    "hepatic": ["HEPAT", "LIVER", "JAUNDICE", "TRANSAMINASE", "ALANINE AMINOTRANSFERASE",
+                "ASPARTATE AMINOTRANSFERASE", "BILIRUBIN", "CHOLESTASIS"],
+    "respiratory": ["DYSPNOEA", "COUGH", "PNEUMON", "BRONCH", "RESPIRATORY",
+                    "PULMONARY", "ASTHMA", "HYPOXIA", "WHEEZING"],
+    "gastro": ["NAUSEA", "VOMITING", "DIARRHOEA", "CONSTIPATION", "ABDOMINAL PAIN",
+               "DYSPEPSIA", "GASTR", "COLITIS", "PANCREATITIS", "ILEUS"],
+    "neuro": ["HEADACHE", "DIZZINESS", "SOMNOLENCE", "SEIZURE", "CONVULSION",
+              "TREMOR", "PARAESTHESIA", "NEUROPATHY", "CONFUSIONAL", "AMNESIA",
+              "DYSKINESIA", "SYNCOPE"],
+    "skin": ["RASH", "PRURITUS", "URTICARIA", "DERMATITIS", "ERYTHEMA", "ALOPECIA",
+             "SKIN", "STEVENS-JOHNSON", "PHOTOSENSITIVITY"],
+    "ocular": ["VISION", "VISUAL", "OCULAR", "EYE", "RETIN", "CATARACT", "GLAUCOMA",
+               "BLINDNESS", "CONJUNCTIVITIS"],
+    "muscular": ["MYALGIA", "MUSCULAR WEAKNESS", "MYOPATHY", "RHABDOMYOLYSIS",
+                 "MUSCLE SPASMS", "CREATINE PHOSPHOKINASE"],
+    "haematologic": ["ANAEMIA", "NEUTROPENIA", "THROMBOCYTOPENIA", "LEUKOPENIA",
+                     "PANCYTOPENIA", "AGRANULOCYTOSIS", "HAEMOGLOBIN"],
+    "endocrine": ["HYPOGLYCAEMIA", "HYPERGLYCAEMIA", "THYROID", "DIABETES",
+                  "ADRENAL", "CUSHING", "HYPONATRAEMIA"],
+}

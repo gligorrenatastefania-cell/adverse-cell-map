@@ -1,0 +1,75 @@
+{
+ "indication": {
+  "cardiac": {
+   "all": -0.11403829993902907,
+   "not_indicated": -0.07383884822641147,
+   "n_all": 549,
+   "n_clean": 425
+  },
+  "renal": {
+   "all": 0.051294500141675456,
+   "not_indicated": 0.03439531547478916,
+   "n_all": 541,
+   "n_clean": 450
+  },
+  "hepatic": {
+   "all": 0.10284827659359018,
+   "not_indicated": 0.11630005787409434,
+   "n_all": 552,
+   "n_clean": 492
+  },
+  "respiratory": {
+   "all": 0.10818937209153823,
+   "not_indicated": 0.125297367835711,
+   "n_all": 559,
+   "n_clean": 449
+  },
+  "gastro": {
+   "all": 0.017768797126908507,
+   "not_indicated": 0.039318743720034244,
+   "n_all": 529,
+   "n_clean": 406
+  },
+  "neuro": {
+   "all": 0.026903258620044945,
+   "not_indicated": 0.0007486590737715499,
+   "n_all": 559,
+   "n_clean": 433
+  },
+  "skin": {
+   "all": 0.1872858957258918,
+   "not_indicated": 0.10665019866314837,
+   "n_all": 516,
+   "n_clean": 415
+  },
+  "ocular": {
+   "all": 0.18034080236064148,
+   "not_indicated": 0.17292723972103813,
+   "n_all": 554,
+   "n_clean": 455
+  },
+  "muscular": {
+   "all": -0.06442040312735568,
+   "not_indicated": -0.04334815085623059,
+   "n_all": 528,
+   "n_clean": 460
+  },
+  "haematologic": {
+   "all": 0.11455122578145208,
+   "not_indicated": 0.06912816884105429,
+   "n_all": 559,
+   "n_clean": 466
+  },
+  "endocrine": {
+   "all": 0.03949443886088754,
+   "not_indicated": -0.0013298115189878659,
+   "n_all": 547,
+   "n_clean": 393
+  }
+ },
+ "coverage": {
+  "original_top1": 0.15480427046263345,
+  "organ_rank_top1": 0.09074733096085409,
+  "random_top1": 0.09252669039145907
+ }
+}
