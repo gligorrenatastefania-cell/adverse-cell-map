@@ -44,9 +44,35 @@ max-over-cell-types score by chance alone. Scoring organs by a cell-weighted mea
 ranking organs within each gene makes things worse, not better: top-1 drops to 9.1 %,
 level with random.
 
-So the weak result is not an artefact of either. What is missing is more likely
-information the expression atlas does not carry — whether the drug reaches the organ at
-all, at what concentration, and for how long.
+## Three more explanations, also tested, also rejected
+
+`further_tests.py` runs these; `results/further_tests.json` holds the output.
+
+**3. Unreliable detection of the target.** Keeping only drugs whose target is clearly
+detected somewhere in the atlas (seen in more than a quarter of the cells of at least one
+cell type) changes nothing: top-1 goes from 15.5 % to 15.4 %.
+
+**4. A cleaner ground truth.** Spontaneous reports are confounded by the treated disease,
+so the study was repeated against the official label, which is the regulator's own
+attribution. On 522 drugs with usable label text, the score separates labelled from
+unlabelled organs at an AUC of 0.41 to 0.61, that is barely above chance, and for skin it
+is *below* chance. Labels turn out to be a poor discriminative truth of their own: they
+mention gastrointestinal effects for 428 of 491 drugs.
+
+**5. Does the drug reach the organ?** Expression says nothing about distribution. For the
+nervous system this is testable: keeping only drugs whose chemistry suggests they cross
+into the brain should improve the neurological correlation. It does not (ρ = −0.04 for
+penetrant drugs, −0.19 for non-penetrant ones), and restricting the whole benchmark to
+them drops top-1 to chance.
+
+## What this adds up to
+
+Five explanations, five rejections. On public data at this granularity, the expression of
+a drug's target across cell types does not tell you in which organ its adverse effects
+will appear — except weakly, for organs where the effect is local and the treated disease
+does not produce the same events. The case studies in the literature are real; they do not
+generalise. Anyone building on this idea should measure that first, which is what this
+repository is for.
 
 ## What the pipeline does
 

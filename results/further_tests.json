@@ -1,0 +1,86 @@
+{
+ "detection": {
+  "all": {
+   "top1": 0.15480427046263345,
+   "n": 562
+  },
+  "well detected": {
+   "top1": 0.15430861723446893,
+   "n": 499
+  }
+ },
+ "label_truth": {
+  "cardiac": {
+   "auc": 0.5083890281258703,
+   "n_labelled": 342,
+   "n_not": 168
+  },
+  "renal": {
+   "auc": 0.4706828345373237,
+   "n_labelled": 323,
+   "n_not": 180
+  },
+  "hepatic": {
+   "auc": 0.5219742618217021,
+   "n_labelled": 331,
+   "n_not": 181
+  },
+  "respiratory": {
+   "auc": 0.5597200880435234,
+   "n_labelled": 398,
+   "n_not": 121
+  },
+  "gastro": {
+   "auc": 0.5,
+   "n_labelled": 428,
+   "n_not": 63
+  },
+  "neuro": {
+   "auc": 0.4860869565217391,
+   "n_labelled": 450,
+   "n_not": 69
+  },
+  "skin": {
+   "auc": 0.41355275096923205,
+   "n_labelled": 449,
+   "n_not": 27
+  },
+  "ocular": {
+   "auc": 0.5554438915274018,
+   "n_labelled": 323,
+   "n_not": 191
+  },
+  "muscular": {
+   "auc": 0.45571370750134915,
+   "n_labelled": 218,
+   "n_not": 272
+  },
+  "haematologic": {
+   "auc": 0.6135900601944745,
+   "n_labelled": 209,
+   "n_not": 310
+  },
+  "endocrine": {
+   "auc": 0.5822767961132741,
+   "n_labelled": 189,
+   "n_not": 318
+  }
+ },
+ "distribution": {
+  "all": {
+   "rho_neuro": -0.051821865899496965,
+   "n": 420,
+   "p": 0.28872350023636945
+  },
+  "brain-penetrant (>=3 of 4)": {
+   "rho_neuro": -0.044338964642958015,
+   "n": 157,
+   "p": 0.580565371829813
+  },
+  "not penetrant (<=1 of 4)": {
+   "rho_neuro": -0.18650236424836455,
+   "n": 161,
+   "p": 0.01667920147450332
+  }
+ }
+}
