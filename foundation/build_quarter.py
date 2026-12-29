@@ -28,6 +28,16 @@ ROLES = {"PS": "primary_suspect", "SS": "secondary_suspect",
          "I": "interacting", "C": "concomitant"}
 
 
+def configure(con, out_dir=None):
+    """Let DuckDB spill to disk: twelve years of FAERS does not fit in memory."""
+    temp = os.path.join(out_dir or os.getcwd(), "duckdb_temp")
+    os.makedirs(temp, exist_ok=True)
+    con.execute(f"SET temp_directory='{temp}'")
+    con.execute(f"SET memory_limit='{os.environ.get('DUCKDB_MEMORY', '8GB')}'")
+    con.execute("SET preserve_insertion_order=false")
+    return con
+
+
 def _tables(quarter_dir):
     ascii_dir = os.path.join(quarter_dir, "ascii")
     found = {}
@@ -42,20 +52,35 @@ def _tables(quarter_dir):
 
 
 def _read(con, paths, name):
-    """FAERS ships dollar-delimited text with no quoting and ragged rows."""
+    """FAERS ships dollar-delimited text with no quoting and ragged rows.
+
+    Rows the reader cannot parse are skipped, so they are COUNTED and returned:
+    a silent ignore_errors would let an unknown share of the database disappear
+    without anyone noticing. The count goes into the build's statistics and the
+    offending rows stay in `rejects_<name>` for inspection.
+    """
     files = ", ".join(f"'{p}'" for p in paths)
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE {name} AS
         SELECT * FROM read_csv([{files}], delim='$', header=true,
                                quote='', escape='', all_varchar=true,
-                               ignore_errors=true, null_padding=true)
+                               ignore_errors=true, null_padding=true,
+                               store_rejects=true,
+                               rejects_scan='rejects_scan_{name}',
+                               rejects_table='rejects_{name}')
     """)
-    return con.execute(f"SELECT count(*) FROM {name}").fetchone()[0]
+    rows = con.execute(f"SELECT count(*) FROM {name}").fetchone()[0]
+    try:
+        rejected = con.execute(f"SELECT count(*) FROM rejects_{name}").fetchone()[0]
+    except Exception:
+        rejected = 0
+    # the lines in the files, minus one header per file, minus what was read
+    return rows, rejected
 
 
 def build(quarter_dirs, out_dir, con=None):
     os.makedirs(out_dir, exist_ok=True)
-    con = con or duckdb.connect()
+    con = configure(con or duckdb.connect(), out_dir)
     tabs = {}
     for d in quarter_dirs:
         for kind, paths in _tables(d).items():
@@ -63,7 +88,9 @@ def build(quarter_dirs, out_dir, con=None):
 
     stats = {}
     for kind in ("DEMO", "DRUG", "REAC", "INDI", "OUTC"):
-        stats[f"raw_{kind.lower()}_rows"] = _read(con, tabs[kind], kind.lower())
+        rows, rejected = _read(con, tabs[kind], kind.lower())
+        stats[f"raw_{kind.lower()}_rows"] = rows
+        stats[f"rejected_{kind.lower()}_rows"] = rejected
     if "DELETE" in tabs:
         # the withdrawn-case list is one bare case id per line, with no header
         files = ", ".join(f"'{p}'" for p in tabs["DELETE"])

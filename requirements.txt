@@ -1,3 +1,6 @@
-# the pipeline itself runs on the Python standard library only
+# the v1 pipeline itself runs on the Python standard library only
 # these are used for the figures and the results table
 matplotlib==3.9.2
+# the Phase 1 data foundation (foundation/) and the tests
+duckdb==2.0.1
+pytest==9.1.1

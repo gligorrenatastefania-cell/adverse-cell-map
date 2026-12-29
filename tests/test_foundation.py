@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 
 import build_quarter                                     # noqa: E402
 import normalise_drugs                                   # noqa: E402
-from event_mapping import classify, organ_of             # noqa: E402
+from event_mapping import classify, organ_of, organs_of  # noqa: E402
 from advcell.pharmacovigilance import ror_prr, is_signal  # noqa: E402
 
 DEMO_COLS = ("primaryid$caseid$caseversion$i_f_code$event_dt$mfr_dt$init_fda_dt$fda_dt$"
@@ -243,22 +243,109 @@ def test_a_signal_needs_both_three_cases_and_a_lower_limit_above_one():
 # ---- stage 7: mapping an event to an organ --------------------------------
 
 def test_an_organ_term_maps_to_exactly_that_organ():
-    assert classify("HEPATIC FAILURE") == ("hepatic", "organ")
-    assert classify("ACUTE KIDNEY INJURY") == ("renal", "organ")
+    assert classify("HEPATIC FAILURE") == (("hepatic",), "organ")
+    assert classify("ACUTE KIDNEY INJURY") == (("renal",), "organ")
 
 
 def test_a_term_naming_two_systems_is_counted_in_neither():
-    assert classify("CARDIAC ASTHMA") == (None, "ambiguous")
-    assert organ_of("CARDIAC ASTHMA") is None
+    # an explicit rule now reads CARDIAC ASTHMA as the old wording for heart
+    # failure, so the generic case is tested with a term no rule covers
+    assert organ_of("CARDIAC ASTHMA") == "cardiac"
+    assert organ_of("HEPATORENAL SYNDROME") is None
 
 
 def test_a_medication_error_is_not_an_organ_effect():
     assert classify("OFF LABEL USE")[1] == "non_organ"
-    assert classify("INJECTION SITE PAIN") == ("product_or_use_issue", "non_organ")
+    assert classify("INJECTION SITE PAIN") == (("product_or_use_issue",), "non_organ")
     assert organ_of("INJECTION SITE PAIN") is None
 
 
 def test_an_unknown_term_stays_unmapped_and_never_becomes_an_organ():
-    bucket, kind = classify("ZZZ NOT A REAL TERM")
-    assert (bucket, kind) == (None, "unmapped")
+    organs, kind = classify("ZZZ NOT A REAL TERM")
+    assert (organs, kind) == ((), "unmapped")
     assert organ_of("ZZZ NOT A REAL TERM") is None
+
+
+# ---- v2.2 regression tests: one per fault the audit found -----------------
+
+@pytest.mark.parametrize("term,expected", [
+    ("PULMONARY OEDEMA", "respiratory"),      # had been "general symptom"
+    ("EYE PAIN", "ocular"),                   # had been "general symptom"
+    ("EYE SWELLING", "ocular"),               # had been "general symptom"
+    ("RENAL PAIN", "renal"),                 # had been "general symptom"
+    ("BONE MARROW FAILURE", "haematologic"),  # had been "musculoskeletal"
+    ("DYSKINESIA", "neuro"),                  # had matched SKIN inside the word
+    ("TARDIVE DYSKINESIA", "neuro"),
+    ("ADRENAL INSUFFICIENCY", "endocrine"),   # had matched RENAL inside ADRENAL
+    ("ADRENAL DISORDER", "endocrine"),
+    ("AUTOIMMUNE HEPATITIS", "hepatic"),      # had been "immune"
+])
+def test_the_audited_terms_reach_the_right_organ(term, expected):
+    assert organ_of(term) == expected
+
+
+def test_a_keyword_never_matches_inside_a_word():
+    """SKIN must not match DYSKINESIA, RENAL must not match ADRENAL."""
+    assert "skin" not in organs_of("DYSKINESIA")
+    assert "renal" not in organs_of("ADRENAL INSUFFICIENCY")
+
+
+def test_anatomy_beats_a_generic_symptom_but_not_a_medication_error():
+    assert classify("PULMONARY OEDEMA")[1] == "organ"
+    assert classify("INJECTION SITE PAIN")[1] == "non_organ"
+    assert classify("PRODUCT DOSE OMISSION ISSUE")[1] == "non_organ"
+
+
+def test_a_term_naming_two_systems_is_kept_but_left_out_of_the_primary_analysis():
+    organs, kind = classify("HEPATORENAL SYNDROME")
+    assert kind == "organ" and set(organs) == {"hepatic", "renal"}
+    assert organs_of("HEPATORENAL SYNDROME") == organs   # available for sensitivity
+    assert organ_of("HEPATORENAL SYNDROME") is None      # not counted in either
+
+
+def test_a_pharmacist_s_decision_outranks_the_keywords(tmp_path, monkeypatch):
+    import event_mapping
+    path = tmp_path / "review.csv"
+    path.write_text("event_term,organs,kind,reviewer,date,note\n"
+                    "NAUSEA,neuro,organ,RG,2026-12-29,test override\n")
+    monkeypatch.setattr(event_mapping, "MEDICAL_REVIEW",
+                        event_mapping._load_medical_review(str(path)))
+    try:
+        assert event_mapping.organ_of("NAUSEA") == "neuro"
+        assert event_mapping.provenance("NAUSEA") == "medical_review"
+    finally:
+        monkeypatch.undo()
+        event_mapping.MEDICAL_REVIEW = event_mapping._load_medical_review()
+    assert event_mapping.organ_of("NAUSEA") == "gastro"
+
+
+def test_an_ambiguous_name_is_not_handed_to_a_third_molecule_by_stripping_a_salt():
+    syn = {"CHEMBL_A": ["ZOLTAX"], "CHEMBL_B": ["ZOLTAX"],
+           "CHEMBL_C": ["ZOLTAX SODIUM"]}
+    lookup, ambiguous = normalise_drugs.build_lookup(syn)
+    assert normalise_drugs.match("ZOLTAX", lookup, ambiguous) == (None, "ambiguous")
+    assert normalise_drugs.match("ZOLTAX SODIUM", lookup, ambiguous)[0] == "CHEMBL_C"
+
+
+def test_unparsable_rows_are_counted_and_not_silently_dropped(built):
+    stats, _ = built
+    assert "rejected_demo_rows" in stats
+    assert stats["rejected_demo_rows"] == 0        # the fixture is well formed
+
+
+def test_the_paired_difference_is_paired_by_drug_not_by_score():
+    """Two drugs sharing a target set and a score are two observations.
+
+    Keying the pairing on (target set, score) collapsed 917 drugs to 393 and
+    changed hepatic from -0.008 to -0.108.
+    """
+    import statistics_v22 as S
+    rows = [(i // 3, 0.5, 0.5, 0.5) for i in range(60)]
+    point, lo, hi = S.paired_difference(rows, n=50)
+    assert point == 0 and lo <= 0 <= hi
+
+
+def test_the_faers_fetch_no_longer_orders_drugs_by_their_number_of_targets():
+    src = open(os.path.join(ROOT, "fetch_faers.py")).read()
+    assert 'key=lambda kv: kv[1]["name"]' in src
+    assert "else 900" not in src

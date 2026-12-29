@@ -7,13 +7,19 @@ from advcell import faers
 CACHE = os.environ.get("ADVCELL_CACHE", "data")
 FA = os.path.join(CACHE, "faers")
 os.makedirs(FA, exist_ok=True)
-BUDGET = int(sys.argv[1]) if len(sys.argv) > 1 else 900
+# every drug by default: a budget here once stopped the fetch at 900 drugs,
+# and because the order was fewest-targets-first it silently filled the
+# benchmark with single-target drugs
+BUDGET = int(sys.argv[1]) if len(sys.argv) > 1 else None
 
 drugs = json.load(open(os.path.join(CACHE, "drug_table.json")))
-# fewest targets first: those drugs test the hypothesis most cleanly
-order = sorted(drugs.items(), key=lambda kv: len({t["gene"] for t in kv[1]["targets"]}))
+# alphabetical, so that stopping early cannot correlate with the number of
+# targets a drug has, the way the old fewest-targets-first order did
+order = sorted(drugs.items(), key=lambda kv: kv[1]["name"])
 todo = [(cid, v) for cid, v in order
-        if not os.path.exists(os.path.join(FA, v["name"].lower().replace("/", "_") + ".json"))][:BUDGET]
+        if not os.path.exists(os.path.join(FA, v["name"].lower().replace("/", "_") + ".json"))]
+if BUDGET:
+    todo = todo[:BUDGET]
 print(f"fetching {len(todo)} drugs")
 
 

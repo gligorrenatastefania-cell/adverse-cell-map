@@ -1,0 +1,16 @@
+{
+ "by_match_type": {
+  "exact": 4470,
+  "unmatched": 48047,
+  "ambiguous": 84,
+  "salt_stripped": 367
+ },
+ "mentions_by_match_type": {
+  "exact": 5053292,
+  "unmatched": 321580,
+  "ambiguous": 17306,
+  "salt_stripped": 17421
+ },
+ "matched_sharing_no_word": 807,
+ "ambiguous_names_in_chembl": 121
+}

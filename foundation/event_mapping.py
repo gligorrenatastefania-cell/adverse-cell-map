@@ -1,25 +1,39 @@
+import csv
+import os
+import re
+
 """Phase 1, step 5: map reported event terms to organ systems, honestly.
 
-Version 1 of this project had one keyword list per organ and treated everything
-else as a silent miss. Measured against real FAERS terms, that left 71 % of
-reported events unmapped, which made the "unmapped" bucket meaningless: it held
-both events in organs we had no words for and events that are not organ effects
-at all.
-
-So terms land in one of three states, and the three are reported separately:
+Three states, reported separately:
 
 * **an organ system** — the event names a body system the biology can be scored
-  against;
-* **a non-organ category** — the event is real information but not an organ
-  effect: a medication error, a lack of efficacy, a general symptom, a laboratory
-  value. These are excluded from the organ analysis BY DESIGN, not by failure;
+  against. A term may name two of them (`HEPATORENAL SYNDROME`);
+* **a non-organ category** — real information, but not an organ effect: a
+  medication error, a lack of efficacy, a general symptom, a laboratory value.
+  Excluded from the organ analysis BY DESIGN, not by failure;
 * **unmapped** — we do not know. Never counted as an absence of anything.
 
-This mapping is not MedDRA's own hierarchy, which is licensed and cannot be
-shipped here. It is a keyword mapping written to be read and corrected by a
-pharmacist; `validate_mapping.py` prints the most frequent terms with their
-assignment so that it can be checked rather than trusted.
+Two rules make the matching behave, both added in v2.2 after an audit found
+seven wrong assignments in real data:
+
+1. **Keywords match at a word boundary, as whole words or word prefixes.**
+   Matching bare substrings put `DYSKINESIA` in the skin (it contains `SKIN`)
+   and `ADRENAL INSUFFICIENCY` in the kidney (it contains `RENAL`).
+2. **Anatomy beats a generic symptom.** Only the two *circumstance* categories
+   — a product or usage issue, and a lack of effect — outrank an organ, because
+   `INJECTION SITE PAIN` is about the injection. Everything else is checked
+   after the organ lists, so `PULMONARY OEDEMA` is respiratory rather than
+   "general symptom", and `AUTOIMMUNE HEPATITIS` is hepatic rather than
+   "immune".
+
+Explicit rules in `TERM_RULES` settle the terms neither rule can: they are
+written out term by term and are the part a pharmacist should read first.
+
+This is not MedDRA's own hierarchy, which is licensed and cannot be shipped
+here. `validate_mapping.py` writes the most reported terms with their
+assignment so the mapping can be checked rather than trusted.
 """
+
 
 ORGAN_TISSUES = {
     "cardiac":      ["UBERON:0000948"],
@@ -132,7 +146,8 @@ NON_ORGAN_TERMS = {
         "DRUG INTERACTION", "TREATMENT NONCOMPLIANCE", "PRESCRIBED",
         "INTENTIONAL", "SELF-MEDICATION", "WITHDRAWAL SYNDROME", "DEPENDENCE",
         "EXPOSURE DURING PREGNANCY", "MATERNAL EXPOSURE", "PATERNAL EXPOSURE",
-        "OCCUPATIONAL EXPOSURE", "CIRCUMSTANCE OR INFORMATION CAPABLE"],
+        "OCCUPATIONAL EXPOSURE", "CIRCUMSTANCE OR INFORMATION CAPABLE",
+        "EXPOSURE VIA", "EXPOSURE TO"],
     "lack_of_effect": [
         "DRUG INEFFECTIVE", "CONDITION AGGRAVATED", "DISEASE PROGRESSION",
         "NEOPLASM PROGRESSION", "TREATMENT FAILURE", "NO ADVERSE EVENT",
@@ -163,26 +178,157 @@ NON_ORGAN_TERMS = {
 }
 
 
-def classify(term):
-    """Returns (bucket, kind) where kind is 'organ', 'non_organ' or 'unmapped'.
 
-    A non-organ category wins over an organ keyword, because those terms name
-    the circumstance rather than the body system: INJECTION SITE PAIN is about
-    the injection, not about skin. A term matching two organ systems is counted
-    in neither, since counting it twice would make both rise on one report.
+# Checked before anything else, and the only place a term is assigned by hand.
+# A tuple of two organs means the term genuinely names both.
+TERM_RULES = {
+    "CARDIAC ASTHMA": ("cardiac",),               # old heart failure wording
+    "CARDIAC FAILURE CONGESTIVE": ("cardiac",),
+    "HEPATORENAL SYNDROME": ("hepatic", "renal"),
+    "HEPATOPULMONARY SYNDROME": ("hepatic", "respiratory"),
+    "CARDIORENAL SYNDROME": ("cardiac", "renal"),
+    "HEPATIC ENCEPHALOPATHY": ("hepatic", "neuro"),
+    "PULMONARY HYPERTENSION": ("respiratory", "vascular"),
+    "DIABETIC RETINOPATHY": ("ocular", "endocrine"),
+    "DIABETIC NEUROPATHY": ("neuro", "endocrine"),
+    "DIABETIC FOOT": ("endocrine",),
+    "CARDIAC ARREST": ("cardiac",),
+    "RESPIRATORY ARREST": ("respiratory",),
+    "CARDIO-RESPIRATORY ARREST": ("cardiac", "respiratory"),
+    "BONE MARROW FAILURE": ("haematologic",),
+    "BONE MARROW DISORDER": ("haematologic",),
+    "DRUG-INDUCED LIVER INJURY": ("hepatic",),
+    "RENAL AND URINARY DISORDERS": ("renal",),
+    "ADRENAL INSUFFICIENCY": ("endocrine",),
+    "ADRENAL DISORDER": ("endocrine",),
+    "ADRENAL SUPPRESSION": ("endocrine",),
+    "GASTROINTESTINAL HAEMORRHAGE": ("gastro",),
+    "GASTROINTESTINAL HEMORRHAGE": ("gastro",),
+    "CEREBRAL HAEMORRHAGE": ("neuro",),
+    "PULMONARY HAEMORRHAGE": ("respiratory",),
+    "RETINAL HAEMORRHAGE": ("ocular",),
+    "VAGINAL HAEMORRHAGE": (),                    # a system this atlas has none of
+    "CEREBROVASCULAR ACCIDENT": ("neuro", "vascular"),
+    "ISCHAEMIC STROKE": ("neuro", "vascular"),
+    "HAEMORRHAGIC STROKE": ("neuro", "vascular"),
+    "MYOCARDIAL INFARCTION": ("cardiac",),
+    "PULMONARY EMBOLISM": ("respiratory", "vascular"),
+    "DEEP VEIN THROMBOSIS": ("vascular",),
+    "ERYTHEMA MULTIFORME": ("skin",),
+    "TOXIC EPIDERMAL NECROLYSIS": ("skin",),
+    "DRESS SYNDROME": ("skin",),
+}
+
+# These two categories name the circumstance of use, not a body system, so they
+# outrank the anatomy: INJECTION SITE PAIN is about the injection.
+CIRCUMSTANCE = ("product_or_use_issue", "lack_of_effect")
+
+
+def _pattern(keyword):
+    """A keyword matches as a whole word or a word prefix, never mid-word.
+
+    HEPAT matches HEPATITIS and HEPATIC; SKIN does not match DYSKINESIA;
+    RENAL does not match ADRENAL.
     """
-    for bucket, keywords in NON_ORGAN_TERMS.items():
-        if any(k in term for k in keywords):
-            return bucket, "non_organ"
-    hits = [organ for organ, kws in ORGAN_TERMS.items() if any(k in term for k in kws)]
-    if len(hits) == 1:
-        return hits[0], "organ"
-    if len(hits) > 1:
-        return None, "ambiguous"
-    return None, "unmapped"
+    return re.compile(r"(?<![A-Z])" + re.escape(keyword))
+
+
+_ORGAN_PATTERNS = {organ: [_pattern(k) for k in kws]
+                   for organ, kws in ORGAN_TERMS.items()}
+_NON_ORGAN_PATTERNS = {cat: [_pattern(k) for k in kws]
+                       for cat, kws in NON_ORGAN_TERMS.items()}
+
+
+def _hits(term, patterns):
+    return [name for name, pats in patterns.items()
+            if any(p.search(term) for p in pats)]
+
+
+def _load_medical_review(path=None):
+    """Terms a pharmacist has ruled on. A human decision outranks the keywords.
+
+    The file is `foundation/medical_review.csv`, columns: event_term, organs
+    (pipe-separated, empty meaning "not an organ effect"), kind, reviewer, date,
+    note. It is deliberately a separate file from the keyword lists, so that
+    automatic classification and medical validation never get mixed up: the
+    keywords are code, the review is evidence someone looked.
+    """
+    path = path or os.environ.get(
+        "EVENT_REVIEW", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     "medical_review.csv"))
+    out = {}
+    if not os.path.exists(path):
+        return out
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            term = (row.get("event_term") or "").upper().strip()
+            if not term:
+                continue
+            organs = tuple(o.strip().lower()
+                           for o in (row.get("organs") or "").split("|") if o.strip())
+            kind = (row.get("kind") or "").strip() or ("organ" if organs else "unmapped")
+            out[term] = (organs, kind)
+    return out
+
+
+MEDICAL_REVIEW = _load_medical_review()
+
+
+def provenance(term):
+    """Where a term's assignment came from: a human, a rule, keywords, nothing."""
+    term = (term or "").upper().strip()
+    if term in MEDICAL_REVIEW:
+        return "medical_review"
+    if term in TERM_RULES:
+        return "explicit_rule"
+    return "keyword" if classify(term)[1] != "unmapped" else "none"
+
+
+def classify(term):
+    """Returns (organs, kind).
+
+    kind is 'organ' (organs holds one or two), 'non_organ' (organs is the
+    category name in a one-tuple), 'ambiguous' (three or more systems matched,
+    and no rule says which) or 'unmapped'.
+    """
+    term = (term or "").upper().strip()
+    if term in MEDICAL_REVIEW:
+        return MEDICAL_REVIEW[term]
+    if term in TERM_RULES:
+        organs = TERM_RULES[term]
+        return (organs, "organ") if organs else ((), "unmapped")
+
+    circumstance = [c for c in _hits(term, _NON_ORGAN_PATTERNS) if c in CIRCUMSTANCE]
+    if circumstance:
+        return (circumstance[0],), "non_organ"
+
+    organs = _hits(term, _ORGAN_PATTERNS)
+    if len(organs) == 1:
+        return tuple(organs), "organ"
+    if len(organs) == 2:
+        # two systems named at once is real (HEPATORENAL); more than two is
+        # almost always a keyword collision, and is not guessed at
+        return tuple(organs), "organ"
+    if len(organs) > 2:
+        return tuple(organs), "ambiguous"
+
+    other = _hits(term, _NON_ORGAN_PATTERNS)
+    if other:
+        return (other[0],), "non_organ"
+    return (), "unmapped"
+
+
+def organs_of(term):
+    """Every organ system the term names, possibly two, possibly none."""
+    organs, kind = classify(term)
+    return tuple(organs) if kind == "organ" else ()
 
 
 def organ_of(term):
-    """Just the organ, or None. The convenience used by the signal tables."""
-    bucket, kind = classify(term)
-    return bucket if kind == "organ" else None
+    """The single organ, or None where the term names two or none.
+
+    The primary analysis uses this: a term naming two systems would otherwise
+    raise both on one report. `organs_of` is there for the sensitivity analysis.
+    """
+    organs = organs_of(term)
+    return organs[0] if len(organs) == 1 else None

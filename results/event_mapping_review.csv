@@ -29,24 +29,24 @@ WEIGHT DECREASED,16512,general_symptom,non_organ
 CONSTIPATION,16358,gastro,organ
 ILLNESS,15492,general_symptom,non_organ
 DECREASED APPETITE,15453,general_symptom,non_organ
-ABDOMINAL PAIN,15281,general_symptom,non_organ
+ABDOMINAL PAIN,15281,gastro,organ
 WEIGHT INCREASED,14575,general_symptom,non_organ
 PRODUCT USE ISSUE,14211,product_or_use_issue,non_organ
 PAIN IN EXTREMITY,14115,general_symptom,non_organ
 DERMATITIS ATOPIC,13433,skin,organ
 ANXIETY,13360,psychiatric,non_organ
-ABDOMINAL PAIN UPPER,13157,general_symptom,non_organ
+ABDOMINAL PAIN UPPER,13157,gastro,organ
 NASOPHARYNGITIS,13119,infection,non_organ
 WRONG TECHNIQUE IN PRODUCT USAGE PROCESS,12894,product_or_use_issue,non_organ
 BACK PAIN,12842,general_symptom,non_organ
 INSOMNIA,12457,psychiatric,non_organ
 HYPERTENSION,12395,vascular,organ
 ASTHMA,11443,respiratory,organ
-URINARY TRACT INFECTION,11189,infection,non_organ
+URINARY TRACT INFECTION,11189,renal,organ
 URTICARIA,11149,skin,organ
 ERYTHEMA,10834,skin,organ
 COVID-19,10822,infection,non_organ
-ABDOMINAL DISCOMFORT,10773,general_symptom,non_organ
+ABDOMINAL DISCOMFORT,10773,gastro,organ
 HOSPITALISATION,10729,general_symptom,non_organ
 PERIPHERAL SWELLING,10721,general_symptom,non_organ
 TOXICITY TO VARIOUS AGENTS,10709,general_symptom,non_organ
@@ -107,9 +107,9 @@ PSORIASIS,6557,skin,organ
 SINUSITIS,6555,respiratory,organ
 DEVICE MALFUNCTION,6533,product_or_use_issue,non_organ
 MIGRAINE,6501,neuro,organ
-CEREBROVASCULAR ACCIDENT,6421,neuro,organ
+CEREBROVASCULAR ACCIDENT,6421,neuro|vascular,organ
 CHEST DISCOMFORT,6387,general_symptom,non_organ
-EXPOSURE VIA SKIN CONTACT,6374,skin,organ
+EXPOSURE VIA SKIN CONTACT,6374,product_or_use_issue,non_organ
 DRUG INTOLERANCE,6324,,unmapped
 LOSS OF CONSCIOUSNESS,6301,neuro,organ
 THROMBOCYTOPENIA,6272,haematologic,organ
@@ -122,11 +122,11 @@ CROHN'S DISEASE,6033,gastro,organ
 EYE IRRITATION,5983,ocular,organ
 SEPSIS,5941,infection,non_organ
 CONTUSION,5888,,unmapped
-HYPERHIDROSIS,5838,skin,organ
 CHILLS,5838,general_symptom,non_organ
+HYPERHIDROSIS,5838,skin,organ
 THERAPEUTIC PRODUCT EFFECT INCOMPLETE,5823,product_or_use_issue,non_organ
 HOT FLUSH,5796,vascular,organ
-OROPHARYNGEAL PAIN,5791,general_symptom,non_organ
+OROPHARYNGEAL PAIN,5791,respiratory,organ
 HAEMORRHAGE,5772,vascular,organ
 SWELLING,5770,general_symptom,non_organ
 WHITE BLOOD CELL COUNT DECREASED,5705,haematologic,organ
@@ -140,7 +140,7 @@ SKIN EXFOLIATION,5396,skin,organ
 DEVICE LEAKAGE,5389,product_or_use_issue,non_organ
 DYSPHAGIA,5364,gastro,organ
 THERAPEUTIC RESPONSE SHORTENED,5346,lack_of_effect,non_organ
-EYE PAIN,5327,general_symptom,non_organ
+EYE PAIN,5327,ocular,organ
 GASTROOESOPHAGEAL REFLUX DISEASE,5284,gastro,organ
 WHEEZING,5279,respiratory,organ
 RENAL IMPAIRMENT,5246,renal,organ
@@ -151,7 +151,7 @@ STRESS,5093,,unmapped
 DISCOMFORT,5087,general_symptom,non_organ
 DRY EYE,5039,ocular,organ
 INJECTION SITE HAEMORRHAGE,4986,product_or_use_issue,non_organ
-LOSS OF PERSONAL INDEPENDENCE IN DAILY ACTIVITIES,4978,product_or_use_issue,non_organ
+LOSS OF PERSONAL INDEPENDENCE IN DAILY ACTIVITIES,4978,,unmapped
 DRY MOUTH,4930,gastro,organ
 ATRIAL FIBRILLATION,4917,cardiac,organ
 INTENTIONAL PRODUCT MISUSE,4911,product_or_use_issue,non_organ
@@ -170,7 +170,7 @@ RHINORRHOEA,4613,respiratory,organ
 NASAL CONGESTION,4527,respiratory,organ
 HAEMATOCHEZIA,4493,gastro,organ
 RASH ERYTHEMATOUS,4486,skin,organ
-LOWER RESPIRATORY TRACT INFECTION,4431,infection,non_organ
+LOWER RESPIRATORY TRACT INFECTION,4431,respiratory,organ
 DRUG INEFFECTIVE FOR UNAPPROVED INDICATION,4418,lack_of_effect,non_organ
 MOBILITY DECREASED,4399,,unmapped
 INTENTIONAL OVERDOSE,4372,product_or_use_issue,non_organ
@@ -214,7 +214,7 @@ RASH PRURITIC,3649,skin,organ
 FLATULENCE,3638,gastro,organ
 STOMATITIS,3635,gastro,organ
 DYSPHONIA,3631,,unmapped
-PULMONARY EMBOLISM,3626,,ambiguous
+PULMONARY EMBOLISM,3626,respiratory|vascular,organ
 DIABETES MELLITUS,3595,endocrine,organ
 OEDEMA,3589,general_symptom,non_organ
 SKIN BURNING SENSATION,3581,skin,organ
@@ -229,7 +229,7 @@ INCORRECT DOSE ADMINISTERED BY DEVICE,3489,product_or_use_issue,non_organ
 COMPLICATION OF DEVICE REMOVAL,3445,product_or_use_issue,non_organ
 DEVICE DIFFICULT TO USE,3401,product_or_use_issue,non_organ
 BURNING SENSATION,3371,,unmapped
-SWELLING FACE,3355,general_symptom,non_organ
+SWELLING FACE,3355,skin,organ
 NEPHROLITHIASIS,3345,renal,organ
 GAIT INABILITY,3333,,unmapped
 ILL-DEFINED DISORDER,3247,,unmapped
@@ -240,10 +240,10 @@ SLEEP DISORDER DUE TO A GENERAL MEDICAL CONDITION,3219,psychiatric,non_organ
 CHRONIC OBSTRUCTIVE PULMONARY DISEASE,3204,respiratory,organ
 INTERSTITIAL LUNG DISEASE,3198,respiratory,organ
 MEDICATION ERROR,3169,product_or_use_issue,non_organ
-EYE PRURITUS,3154,,ambiguous
+EYE PRURITUS,3154,skin|ocular,organ
 ARTHROPATHY,3133,,unmapped
 VERTIGO,3132,neuro,organ
-UPPER RESPIRATORY TRACT INFECTION,3132,infection,non_organ
+UPPER RESPIRATORY TRACT INFECTION,3132,respiratory,organ
 NEEDLE ISSUE,3105,,unmapped
 PRODUCT AVAILABILITY ISSUE,3102,product_or_use_issue,non_organ
 INTESTINAL OBSTRUCTION,3093,gastro,organ
@@ -272,7 +272,7 @@ LIVER DISORDER,2796,hepatic,organ
 HYPOKALAEMIA,2779,endocrine,organ
 HYPOACUSIS,2769,,unmapped
 AMNESIA,2761,neuro,organ
-FOREIGN BODY IN REPRODUCTIVE TRACT,2747,product_or_use_issue,non_organ
+FOREIGN BODY IN REPRODUCTIVE TRACT,2747,,unmapped
 DEVICE MECHANICAL ISSUE,2741,product_or_use_issue,non_organ
 OSTEOARTHRITIS,2736,musculoskeletal,non_organ
 PANCREATITIS,2674,gastro,organ
@@ -286,8 +286,8 @@ POLLAKIURIA,2583,renal,organ
 COGNITIVE DISORDER,2576,neuro,organ
 ACNE,2575,skin,organ
 LETHARGY,2555,neuro,organ
-WOUND,2554,,unmapped
 BLINDNESS,2554,ocular,organ
+WOUND,2554,,unmapped
 DYSPNOEA EXERTIONAL,2546,respiratory,organ
 COMPLICATION OF DEVICE INSERTION,2531,product_or_use_issue,non_organ
 C-REACTIVE PROTEIN INCREASED,2511,,unmapped
@@ -297,7 +297,7 @@ FLUID RETENTION,2466,,unmapped
 MENINGIOMA,2466,,unmapped
 CONTRAINDICATED PRODUCT ADMINISTERED,2457,product_or_use_issue,non_organ
 DRUG DEPENDENCE,2450,product_or_use_issue,non_organ
-GASTROINTESTINAL HAEMORRHAGE,2443,,ambiguous
+GASTROINTESTINAL HAEMORRHAGE,2443,gastro,organ
 HEPATIC FUNCTION ABNORMAL,2421,hepatic,organ
 RENAL DISORDER,2413,renal,organ
 CELLULITIS,2399,infection,non_organ
@@ -306,7 +306,7 @@ SKIN DISCOLOURATION,2395,skin,organ
 DYSGEUSIA,2385,neuro,organ
 DEVICE USE ISSUE,2383,product_or_use_issue,non_organ
 INJECTION SITE MASS,2381,product_or_use_issue,non_organ
-ANGIOEDEMA,2368,general_symptom,non_organ
+ANGIOEDEMA,2368,skin,organ
 PROCEDURAL PAIN,2365,general_symptom,non_organ
 ROAD TRAFFIC ACCIDENT,2364,,unmapped
 ACCIDENTAL OVERDOSE,2357,product_or_use_issue,non_organ
@@ -314,12 +314,12 @@ PRODUCT SUBSTITUTION ISSUE,2342,product_or_use_issue,non_organ
 DRUG EFFECTIVE FOR UNAPPROVED INDICATION,2340,,unmapped
 PRODUCT DISPENSING ERROR,2335,product_or_use_issue,non_organ
 SPEECH DISORDER,2329,neuro,organ
-RASH MACULAR,2329,,ambiguous
+RASH MACULAR,2329,skin|ocular,organ
 LACRIMATION INCREASED,2312,ocular,organ
 NIGHT SWEATS,2311,skin,organ
 INJECTION SITE RASH,2307,product_or_use_issue,non_organ
-RECTAL HAEMORRHAGE,2303,,ambiguous
-RESPIRATORY TRACT INFECTION,2299,infection,non_organ
+RECTAL HAEMORRHAGE,2303,vascular|gastro,organ
+RESPIRATORY TRACT INFECTION,2299,respiratory,organ
 IMPAIRED HEALING,2295,,unmapped
 UNEVALUABLE EVENT,2294,,unmapped
 REBOUND EFFECT,2274,,unmapped
@@ -327,14 +327,14 @@ PRODUCT COMPLAINT,2270,product_or_use_issue,non_organ
 DEVICE DISLOCATION,2264,product_or_use_issue,non_organ
 HYPOGLYCAEMIA,2257,endocrine,organ
 THERAPEUTIC RESPONSE CHANGED,2247,lack_of_effect,non_organ
-EYE SWELLING,2229,general_symptom,non_organ
-PULMONARY OEDEMA,2226,general_symptom,non_organ
+EYE SWELLING,2229,ocular,organ
+PULMONARY OEDEMA,2226,respiratory,organ
 MENTAL DISORDER,2188,,unmapped
 DELIRIUM,2184,psychiatric,non_organ
 COMA,2169,,unmapped
 PRODUCT DISTRIBUTION ISSUE,2168,product_or_use_issue,non_organ
-LACTIC ACIDOSIS,2165,,unmapped
 HYPOTHYROIDISM,2165,endocrine,organ
+LACTIC ACIDOSIS,2165,,unmapped
 RHABDOMYOLYSIS,2163,muscular,organ
 HYPOXIA,2148,respiratory,organ
 EAR INFECTION,2144,infection,non_organ
@@ -365,32 +365,32 @@ ACCIDENTAL UNDERDOSE,1969,product_or_use_issue,non_organ
 PERICARDITIS,1963,cardiac,organ
 FUNGAL INFECTION,1956,infection,non_organ
 CHRONIC KIDNEY DISEASE,1952,renal,organ
-DYSKINESIA,1950,,ambiguous
+DYSKINESIA,1950,neuro,organ
 HYPERKALAEMIA,1946,endocrine,organ
 HEAD INJURY,1937,,unmapped
 EYE DISORDER,1929,ocular,organ
 ERUCTATION,1928,gastro,organ
-AGGRESSION,1908,psychiatric,non_organ
 URINARY RETENTION,1908,renal,organ
+AGGRESSION,1908,psychiatric,non_organ
 LIVER FUNCTION TEST INCREASED,1904,hepatic,organ
 PRODUCT ADHESION ISSUE,1903,product_or_use_issue,non_organ
 SKIN FISSURES,1900,skin,organ
 DERMATITIS,1895,skin,organ
-HIP FRACTURE,1893,musculoskeletal,non_organ
 MULTIPLE SCLEROSIS,1893,,unmapped
+HIP FRACTURE,1893,musculoskeletal,non_organ
 METABOLIC ACIDOSIS,1892,,unmapped
 LYMPHADENOPATHY,1879,,unmapped
 DYSURIA,1875,renal,organ
-FIBROMYALGIA,1872,muscular,organ
+FIBROMYALGIA,1872,,unmapped
 SKIN IRRITATION,1856,skin,organ
 HEART RATE DECREASED,1852,cardiac,organ
 DEPRESSED LEVEL OF CONSCIOUSNESS,1830,,unmapped
 SEDATION,1826,neuro,organ
 GLOSSODYNIA,1818,,unmapped
-HEAVY MENSTRUAL BLEEDING,1807,,ambiguous
+HEAVY MENSTRUAL BLEEDING,1807,vascular|endocrine,organ
 EMOTIONAL DISORDER,1806,,unmapped
-SKIN LESION,1800,skin,organ
 INJECTION SITE URTICARIA,1800,product_or_use_issue,non_organ
+SKIN LESION,1800,skin,organ
 NERVOUSNESS,1797,psychiatric,non_organ
 HYPERGLYCAEMIA,1792,endocrine,organ
 THERAPEUTIC RESPONSE UNEXPECTED,1786,lack_of_effect,non_organ

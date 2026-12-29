@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 sys.path.insert(0, HERE)
 from advcell.pharmacovigilance import ror_prr          # noqa: E402
+from build_quarter import configure                    # noqa: E402
 from event_mapping import classify                     # noqa: E402
 
 SUSPECT_ROLES = ("primary_suspect", "secondary_suspect", "interacting")
@@ -39,8 +40,10 @@ def load(con, parquet_dir):
     terms = con.execute("SELECT DISTINCT event_term FROM reactions").fetchall()
     rows = []
     for (t,) in terms:
-        bucket, kind = classify(t)
-        rows.append((t, bucket if kind == "organ" else None, bucket, kind))
+        organs, kind = classify(t)
+        # the primary analysis uses a term that names exactly one system
+        organ = organs[0] if kind == "organ" and len(organs) == 1 else None
+        rows.append((t, organ, "|".join(organs), kind))
     con.executemany("INSERT INTO event_organ VALUES (?, ?, ?, ?)", rows)
     return len(terms)
 
@@ -92,7 +95,7 @@ def _signals(con, exposure, target, key_sql, out_table):
 
 def build(parquet_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    con = duckdb.connect()
+    con = configure(duckdb.connect(), out_dir)
     stats = {"distinct_event_terms": load(con, parquet_dir)}
     stats["event_terms_mapped"] = con.execute(
         "SELECT count(*) FROM event_organ WHERE organ IS NOT NULL").fetchone()[0]

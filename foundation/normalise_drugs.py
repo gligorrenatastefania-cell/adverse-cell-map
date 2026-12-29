@@ -81,12 +81,35 @@ def build_lookup(synonyms, parents=None, preferred_names=None):
     return lookup, ambiguous
 
 
-def match(ingredient, lookup):
-    """Returns (chembl_id, how) or (None, 'unmatched')."""
+def load_preferred_names(path):
+    """ChEMBL's own preferred name per molecule, from either cache shape.
+
+    fetch_chembl.py writes {id: name}; the older hand-made cache wrote
+    {id: {"name": ..., "type": ...}}. Both are accepted so an old cache keeps
+    working.
+    """
+    if not os.path.exists(path):
+        return {}
+    raw = json.load(open(path))
+    return {k: (v.get("name") if isinstance(v, dict) else v) for k, v in raw.items()}
+
+
+def match(ingredient, lookup, ambiguous=None):
+    """Returns (chembl_id, how) or (None, 'unmatched').
+
+    Stripping the salt is refused when the full name is one ChEMBL knows and
+    cannot resolve: a string two molecules claim must not be handed to a third
+    one just because removing a salt word happens to hit a single match.
+    """
+    ambiguous = ambiguous or {}
     key = normalise(ingredient)
     if key in lookup:
         return lookup[key], "exact"
+    if key in ambiguous:
+        return None, "ambiguous"
     stripped = strip_salt(key)
+    if stripped != key and stripped in ambiguous:
+        return None, "ambiguous"
     if stripped != key and stripped in lookup:
         return lookup[stripped], "salt_stripped"
     return None, "unmatched"
@@ -97,7 +120,7 @@ def map_table(con, synonyms, parents=None, preferred_names=None,
     """Adds a chembl_id column to the ingredient table, in DuckDB."""
     lookup, ambiguous = build_lookup(synonyms, parents, preferred_names)
     rows = con.execute(f"SELECT DISTINCT ingredient FROM {table}").fetchall()
-    mapped = [(ing, *match(ing, lookup)) for (ing,) in rows]
+    mapped = [(ing, *match(ing, lookup, ambiguous)) for (ing,) in rows]
     con.execute("CREATE OR REPLACE TEMP TABLE ingredient_map "
                 "(ingredient VARCHAR, chembl_id VARCHAR, match_type VARCHAR)")
     con.executemany("INSERT INTO ingredient_map VALUES (?, ?, ?)", mapped)
@@ -110,6 +133,10 @@ def map_table(con, synonyms, parents=None, preferred_names=None,
         "distinct_ingredients": len(mapped),
         "matched_ingredients": sum(1 for _i, c, _h in mapped if c),
         "ambiguous_names_rejected": len(ambiguous),
+        "ingredients_refused_as_ambiguous": sum(
+            1 for _i, _c, how in mapped if how == "ambiguous"),
+        "ingredients_matched_after_stripping_a_salt": sum(
+            1 for _i, _c, how in mapped if how == "salt_stripped"),
         "rows_total": con.execute(
             f"SELECT count(*) FROM {table}").fetchone()[0],
         "rows_matched": con.execute(
@@ -129,8 +156,7 @@ if __name__ == "__main__":
                     SELECT * FROM read_parquet('{out}/drug_ingredients.parquet')""")
     parents = json.load(open(par_path)) if os.path.exists(par_path) else {}
     nm_path = os.environ.get("CHEMBL_NAMES", "data/drug_names.json")
-    preferred = {k: v.get("name") for k, v in json.load(open(nm_path)).items()} \
-        if os.path.exists(nm_path) else {}
+    preferred = load_preferred_names(nm_path)
     stats = map_table(con, json.load(open(syn_path)), parents, preferred)
     con.execute(f"""COPY drug_ingredients_mapped
                     TO '{out}/drug_ingredients_mapped.parquet' (FORMAT parquet)""")
