@@ -76,6 +76,50 @@ assignment so a pharmacist can correct it.
 **2026-12-29 — A screening signal needs at least 3 cases and a ROR lower limit
 above 1.** Both, not either.
 
+**2026-12-29 (correction, v2.2) — keywords match at a word boundary.** Bare
+substring matching put `DYSKINESIA` in the skin (it contains `SKIN`) and
+`ADRENAL INSUFFICIENCY` in the kidney (it contains `RENAL`). Regression tests
+cover both.
+
+**2026-12-29 (correction, v2.2) — anatomy outranks a generic symptom.** Only a
+product or usage issue, and a lack of effect, outrank an organ now, because
+those name the circumstance. `PULMONARY OEDEMA`, `EYE PAIN`, `EYE SWELLING`,
+`RENAL PAIN` and `AUTOIMMUNE HEPATITIS` had all been filed as non-organ events.
+
+**2026-12-29 (v2.2) — medical validation lives outside the code.**
+`foundation/medical_review.csv` holds a pharmacist's decisions, which outrank
+the keyword lists, and `results/event_mapping_full.csv` lists every term with
+the source of its assignment. The keywords are code; the review is evidence that
+someone looked.
+
+**2026-12-29 (v2.2) — every correlation is reported with a grouped-bootstrap
+interval.** Resampling target sets rather than drugs. The protocol had required
+this and v2.1 did not do it.
+
+**2026-12-29 (v2.2, negative result) — hypothesis H2 is not supported.** ROR and
+PRR rank drug-organ pairs the same way the plain case fraction does (Spearman
+between ROR and PRR 0.998 over 24,514 pairs); their correlations with the
+biological score differ by less than one interval width. Disproportionality
+adds nothing to this particular question, and the comparison stays in the
+report rather than being dropped.
+
+**2026-12-29 (v2.2) — a name two molecules claim is never resolved by stripping
+its salt.** The cost is measured: 436 substances refused, coverage 93.7 % to
+93.3 %. Prodrug esters (`CILEXETIL`, `MEDOXOMIL`, `AXETIL`, `DISOPROXIL`, ...)
+are stripped the way salts are, because FAERS reports the active moiety and
+ChEMBL lists the marketed ester.
+
+**2026-12-29 (v2.2) — twelve years, with the schema changes handled explicitly.**
+2014Q1-Q2 have no `prod_ai`; before 2014Q3 the sex column is `gndr_cod`; 2014Q1
+repeats a column name inside one file. Rows the reader cannot parse are counted
+(zero across all 49 quarters) rather than silently ignored, and every archive's
+SHA-256 is in `foundation/SOURCES.json`.
+
+**2026-12-29 (v2.2) — what deduplication does NOT do.** It removes superseded
+versions of a case and withdrawn cases. It does not remove the independent
+duplicate reports the FDA itself warns about, because FAERS gives no reliable
+key for them. Stated rather than implied.
+
 ## What these numbers are not
 
 A disproportionality signal says that an event is reported more often with a

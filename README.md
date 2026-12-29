@@ -87,14 +87,22 @@ is documented in:
 
 * [`PROTOCOL.md`](PROTOCOL.md) — the protocol, written before the work
 * [`DECISIONS.md`](DECISIONS.md) — every methodological decision and correction, dated
-* [`foundation/REPORT.md`](foundation/REPORT.md) — what was built, the numbers, the problems found, the tests, and the old methodology against the new one
+* [`foundation/REPORT.md`](foundation/REPORT.md) — v2.1: what was built, the numbers, the problems found, the tests, and the old methodology against the new one
+* [`foundation/REPORT_v2.2.md`](foundation/REPORT_v2.2.md) — v2.2: the seven mapping faults and their fixes, twelve years of FAERS, grouped-bootstrap intervals, hypothesis H2 tested, and the strata
 
-The short version of the comparison, on the 930 drugs both can grade: the liver
-association holds (ρ +0.134), the blood association strengthens (+0.189 →
-+0.264), the skin association halves (+0.177 → +0.097), and the negative
-correlation for the heart — which five tests in v2 tried to explain — largely
-disappears (−0.148 → −0.063, not significant), because it was partly an artefact
-of counting mentions.
+The short version, now on twelve years of FAERS (2014 to 2026Q1, 16.3 million
+cases) and 1,019 drugs, with intervals from resampling target sets: blood
++0.302 [0.226, 0.379], liver +0.175 [0.094, 0.258], gut +0.167, lung +0.153,
+eye +0.145, skin +0.140 [0.002, 0.262], and the heart negative at −0.118
+[−0.206, −0.028]. The expression score names the most reported organ for 19.4 %
+of drugs, against 29.7 % for answering "nervous system" every time.
+
+The internal control that matters: when the drug is the report's **primary
+suspect** the liver association rises to +0.238, and when the same drug is
+merely a **concomitant** medication it falls to +0.059 with an interval crossing
+zero. Lung and gut behave the same way. Blood and the heart do not — they hold
+up even among concomitant medications, so those two are at least partly about
+which patients receive which drugs.
 
 A disproportionality signal is not a causal relation and not a risk for any
 individual patient.

@@ -12,6 +12,7 @@ substance is an unknown, not an absence.
 """
 import json
 import os
+import sys
 import re
 
 # salt and ester forms that do not change the active moiety
@@ -22,7 +23,15 @@ SALT_WORDS = (
     "IODIDE LACTATE GLUCONATE BITARTRATE DIHYDRATE MONOHYDRATE HYDRATE "
     "ANHYDROUS TRIHYDRATE PAMOATE PALMITATE STEARATE VALERATE PROPIONATE "
     "DIPROPIONATE FUROATE DISODIUM HEMIHYDRATE BENZOATE DECANOATE ENANTATE "
-    "ENANTHATE UNDECYLENATE CAPROATE CYPIONATE"
+    "ENANTHATE UNDECYLENATE CAPROATE CYPIONATE "
+    # prodrug esters: FAERS usually reports the active moiety (CANDESARTAN)
+    # while ChEMBL lists the marketed ester (CANDESARTAN CILEXETIL), so these
+    # have to come off for the two to meet. Added in v2.2 after the audit.
+    "CILEXETIL MEDOXOMIL AXETIL PROXETIL ETEXILATE DISOPROXIL ALAFENAMIDE "
+    "FOSAMIL PIVOXIL HEXETIL ERBUMINE TROMETAMOL TROMETHAMINE MOFETIL "
+    "ARGININE LYSINE MEGLUMINE OLAMINE DIOLAMINE EMBONATE XINAFOATE "
+    "ACEPONATE BUTYRATE PIVALATE HEMIFUMARATE DIMALEATE DIHYDROCHLORIDE "
+    "SULFATE_HYDRATE NAPADISILATE ISETIONATE ESTOLATE"
 ).split()
 SALT_RE = re.compile(r"\b(" + "|".join(SALT_WORDS) + r")\b")
 NOISE_RE = re.compile(r"\b(UNKNOWN|NOS|UNSPECIFIED|PRODUCT|TABLET|CAPSULE|INJECTION|"
@@ -116,7 +125,7 @@ def match(ingredient, lookup, ambiguous=None):
 
 
 def map_table(con, synonyms, parents=None, preferred_names=None,
-              table="drug_ingredients"):
+              table="drug_ingredients", out_dir=None):
     """Adds a chembl_id column to the ingredient table, in DuckDB."""
     lookup, ambiguous = build_lookup(synonyms, parents, preferred_names)
     rows = con.execute(f"SELECT DISTINCT ingredient FROM {table}").fetchall()
@@ -124,11 +133,16 @@ def map_table(con, synonyms, parents=None, preferred_names=None,
     con.execute("CREATE OR REPLACE TEMP TABLE ingredient_map "
                 "(ingredient VARCHAR, chembl_id VARCHAR, match_type VARCHAR)")
     con.executemany("INSERT INTO ingredient_map VALUES (?, ?, ?)", mapped)
-    con.execute(f"""
-        CREATE OR REPLACE TEMP TABLE drug_ingredients_mapped AS
-        SELECT d.*, m.chembl_id, m.match_type
-        FROM {table} d LEFT JOIN ingredient_map m USING (ingredient)
-    """)
+    sql = f"""SELECT d.*, m.chembl_id, m.match_type
+              FROM {table} d LEFT JOIN ingredient_map m USING (ingredient)"""
+    if out_dir:
+        # 67 million rows do not belong in memory
+        path = os.path.join(out_dir, "drug_ingredients_mapped.parquet")
+        con.execute(f"COPY ({sql}) TO '{path}' (FORMAT parquet)")
+        con.execute(f"""CREATE OR REPLACE VIEW drug_ingredients_mapped AS
+                        SELECT * FROM read_parquet('{path}')""")
+    else:
+        con.execute(f"CREATE OR REPLACE TEMP TABLE drug_ingredients_mapped AS {sql}")
     stats = {
         "distinct_ingredients": len(mapped),
         "matched_ingredients": sum(1 for _i, c, _h in mapped if c),
@@ -151,15 +165,16 @@ if __name__ == "__main__":
     out = os.environ.get("FAERS_OUT", "data/faers_parquet")
     syn_path = os.environ.get("CHEMBL_SYNONYMS", "data/chembl_synonyms.json")
     par_path = os.environ.get("CHEMBL_PARENTS", "data/chembl_parents.json")
-    con = duckdb.connect()
-    con.execute(f"""CREATE OR REPLACE TEMP TABLE drug_ingredients AS
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_quarter import configure
+    con = configure(duckdb.connect(), out)
+    con.execute(f"""CREATE OR REPLACE VIEW drug_ingredients AS
                     SELECT * FROM read_parquet('{out}/drug_ingredients.parquet')""")
     parents = json.load(open(par_path)) if os.path.exists(par_path) else {}
     nm_path = os.environ.get("CHEMBL_NAMES", "data/drug_names.json")
     preferred = load_preferred_names(nm_path)
-    stats = map_table(con, json.load(open(syn_path)), parents, preferred)
-    con.execute(f"""COPY drug_ingredients_mapped
-                    TO '{out}/drug_ingredients_mapped.parquet' (FORMAT parquet)""")
+    stats = map_table(con, json.load(open(syn_path)), parents, preferred,
+                      out_dir=out)
     width = max(len(k) for k in stats)
     for k, v in stats.items():
         print(f"{k:<{width}}  {v:>12,}")

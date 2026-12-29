@@ -51,31 +51,110 @@ def _tables(quarter_dir):
     return found
 
 
-def _read(con, paths, name):
-    """FAERS ships dollar-delimited text with no quoting and ragged rows.
+# What each table must yield, and the column names FAERS has used for it over
+# the years. The schema moved: before 2014Q3 the sex column was `gndr_cod`, and
+# some quarters repeat a column name inside one file, which no reader accepts.
+CANONICAL = {
+    "demo": {"primaryid": ["primaryid"], "caseid": ["caseid"],
+             "caseversion": ["caseversion"], "fda_dt": ["fda_dt"],
+             "event_dt": ["event_dt"], "occr_country": ["occr_country"],
+             "reporter_country": ["reporter_country"],
+             "sex": ["sex", "gndr_cod"], "age": ["age"], "age_cod": ["age_cod"]},
+    "drug": {"primaryid": ["primaryid"], "caseid": ["caseid"],
+             "drug_seq": ["drug_seq"], "role_cod": ["role_cod"],
+             "drugname": ["drugname"], "prod_ai": ["prod_ai"]},
+    "reac": {"primaryid": ["primaryid"], "caseid": ["caseid"], "pt": ["pt"]},
+    "indi": {"primaryid": ["primaryid"], "caseid": ["caseid"],
+             "indi_drug_seq": ["indi_drug_seq"], "indi_pt": ["indi_pt"]},
+    "outc": {"primaryid": ["primaryid"], "caseid": ["caseid"],
+             "outc_cod": ["outc_cod"]},
+}
 
-    Rows the reader cannot parse are skipped, so they are COUNTED and returned:
-    a silent ignore_errors would let an unknown share of the database disappear
-    without anyone noticing. The count goes into the build's statistics and the
-    offending rows stay in `rejects_<name>` for inspection.
+
+def _header(path):
+    """The file's own column names, with repeats made unique.
+
+    Some quarters list the same column twice (2014Q1 DEMO has occp_cod twice).
+    Reading with an explicit column list is the only way through, so the header
+    is read here rather than by the CSV reader.
     """
-    files = ", ".join(f"'{p}'" for p in paths)
-    con.execute(f"""
-        CREATE OR REPLACE TEMP TABLE {name} AS
-        SELECT * FROM read_csv([{files}], delim='$', header=true,
-                               quote='', escape='', all_varchar=true,
-                               ignore_errors=true, null_padding=true,
-                               store_rejects=true,
-                               rejects_scan='rejects_scan_{name}',
-                               rejects_table='rejects_{name}')
-    """)
+    with open(path, encoding="latin-1") as f:
+        raw = f.readline().rstrip("\r\n").split("$")
+    seen, out = {}, []
+    for col in raw:
+        col = col.strip().lower() or "unnamed"
+        seen[col] = seen.get(col, 0) + 1
+        out.append(col if seen[col] == 1 else f"{col}__{seen[col]}")
+    return out
+
+
+def _read(con, paths, name, raw_dir=None):
+    """Read one table across every quarter into one canonical shape.
+
+    Each file is converted to Parquet first and the table is then a VIEW over
+    those files. Holding twelve years of FAERS in DuckDB temp tables exhausts
+    the machine's memory; reading from Parquet streams instead.
+
+    Rows the reader cannot parse are counted and returned: a silent
+    ignore_errors would let an unknown share of the database disappear. A
+    column a given year does not have becomes NULL rather than an error.
+    """
+    wanted = CANONICAL[name]
+    rejected = 0
+    raw_dir = raw_dir or os.path.join(os.getcwd(), "raw")
+    here = os.path.join(raw_dir, name)
+    os.makedirs(here, exist_ok=True)
+    missing = {}
+    for path in sorted(paths):
+        header = _header(path)
+        cols = ", ".join(f"'{c}': 'VARCHAR'" for c in header)
+        select = []
+        for canon, aliases in wanted.items():
+            found = next((a for a in aliases if a in header), None)
+            if found is None:
+                missing.setdefault(canon, []).append(os.path.basename(path))
+                select.append(f"NULL::VARCHAR AS {canon}")
+            else:
+                select.append(f'"{found}" AS {canon}')
+        tag = os.path.splitext(os.path.basename(path))[0].lower()
+        out = os.path.join(here, f"{tag}.parquet")
+        table = f"rejects_{name}_{abs(hash(path)) % 10 ** 8}"
+        if not os.path.exists(out):
+            con.execute(f"""
+                COPY (SELECT {", ".join(select)}
+                      FROM read_csv('{path}', delim='$', header=true, quote='',
+                                    escape='', columns={{{cols}}},
+                                    ignore_errors=true, null_padding=true,
+                                    store_rejects=true,
+                                    rejects_scan='scan_{table}',
+                                    rejects_table='{table}'))
+                TO '{out}' (FORMAT parquet)""")
+            try:
+                rejected += con.execute(
+                    f"SELECT count(*) FROM {table}").fetchone()[0]
+            except Exception:
+                pass
+    con.execute(f"""CREATE OR REPLACE VIEW {name} AS
+                    SELECT * FROM read_parquet('{here}/*.parquet')""")
     rows = con.execute(f"SELECT count(*) FROM {name}").fetchone()[0]
-    try:
-        rejected = con.execute(f"SELECT count(*) FROM rejects_{name}").fetchone()[0]
-    except Exception:
-        rejected = 0
-    # the lines in the files, minus one header per file, minus what was read
+    for canon, files in missing.items():
+        print(f"  note: {name}.{canon} absent from {len(files)} file(s), "
+              f"e.g. {files[0]}")
     return rows, rejected
+
+
+def _materialise(con, name, sql, out_dir):
+    """Write a derived table to Parquet and expose it as a view over that file.
+
+    Keeping these as DuckDB temp tables worked for three quarters and was
+    killed by the kernel at forty-nine: they live in memory. Writing each step
+    to Parquet keeps the whole build within a few gigabytes.
+    """
+    path = os.path.join(out_dir, name + ".parquet")
+    con.execute(f"COPY ({sql}) TO '{path}' (FORMAT parquet)")
+    con.execute(f"""CREATE OR REPLACE VIEW {name} AS
+                    SELECT * FROM read_parquet('{path}')""")
+    return path
 
 
 def build(quarter_dirs, out_dir, con=None):
@@ -88,7 +167,8 @@ def build(quarter_dirs, out_dir, con=None):
 
     stats = {}
     for kind in ("DEMO", "DRUG", "REAC", "INDI", "OUTC"):
-        rows, rejected = _read(con, tabs[kind], kind.lower())
+        rows, rejected = _read(con, tabs[kind], kind.lower(),
+                               os.path.join(out_dir, "raw"))
         stats[f"raw_{kind.lower()}_rows"] = rows
         stats[f"rejected_{kind.lower()}_rows"] = rejected
     if "DELETE" in tabs:
@@ -105,8 +185,7 @@ def build(quarter_dirs, out_dir, con=None):
         stats["deleted_cases"] = 0
 
     # one row per case: the highest version that is not a withdrawn case
-    con.execute("""
-        CREATE OR REPLACE TEMP TABLE cases AS
+    _materialise(con, "cases", """
         WITH ranked AS (
             SELECT caseid, primaryid,
                    TRY_CAST(caseversion AS INTEGER) AS caseversion,
@@ -119,13 +198,12 @@ def build(quarter_dirs, out_dir, con=None):
         )
         SELECT * EXCLUDE rn FROM ranked
         WHERE rn = 1 AND caseid NOT IN (SELECT caseid FROM deleted)
-    """)
+    """, out_dir)
     stats["cases_after_dedup"] = con.execute("SELECT count(*) FROM cases").fetchone()[0]
     stats["case_versions_dropped"] = stats["raw_demo_rows"] - stats["cases_after_dedup"]
 
     # drugs: active ingredient where FAERS has one, with the role kept
-    con.execute(f"""
-        CREATE OR REPLACE TEMP TABLE drugs AS
+    _materialise(con, "drugs", f"""
         SELECT c.caseid, d.drug_seq,
                upper(trim(d.role_cod)) AS role_code,
                CASE upper(trim(d.role_cod))
@@ -135,62 +213,60 @@ def build(quarter_dirs, out_dir, con=None):
                nullif(upper(trim(d.prod_ai)), '') AS active_ingredient
         FROM drug d JOIN cases c
           ON d.primaryid = c.primaryid AND d.caseid = c.caseid
-    """)
+    """, out_dir)
     stats["drug_rows"] = con.execute("SELECT count(*) FROM drugs").fetchone()[0]
     stats["drug_rows_with_ingredient"] = con.execute(
         "SELECT count(*) FROM drugs WHERE active_ingredient IS NOT NULL").fetchone()[0]
 
     # a combination product lists its ingredients separated by backslashes
-    con.execute("""
-        CREATE OR REPLACE TEMP TABLE drug_ingredients AS
+    _materialise(con, "drug_ingredients", """
         SELECT caseid, drug_seq, role, role_code, reported_name,
                trim(ing) AS ingredient,
                active_ingredient IS NOT NULL AS from_prod_ai
         FROM drugs,
              UNNEST(string_split(coalesce(active_ingredient, reported_name), '\\')) AS t(ing)
         WHERE trim(ing) <> ''
-    """)
+    """, out_dir)
     stats["ingredient_rows"] = con.execute(
         "SELECT count(*) FROM drug_ingredients").fetchone()[0]
     stats["distinct_ingredients"] = con.execute(
         "SELECT count(DISTINCT ingredient) FROM drug_ingredients").fetchone()[0]
 
-    con.execute("""
-        CREATE OR REPLACE TEMP TABLE reactions AS
+    _materialise(con, "reactions", """
         SELECT DISTINCT c.caseid, upper(trim(r.pt)) AS event_term
         FROM reac r JOIN cases c
           ON r.primaryid = c.primaryid AND r.caseid = c.caseid
         WHERE trim(r.pt) <> ''
-    """)
+    """, out_dir)
     stats["reaction_rows"] = con.execute("SELECT count(*) FROM reactions").fetchone()[0]
     stats["distinct_event_terms"] = con.execute(
         "SELECT count(DISTINCT event_term) FROM reactions").fetchone()[0]
 
-    con.execute("""
-        CREATE OR REPLACE TEMP TABLE indications AS
+    _materialise(con, "indications", """
         SELECT DISTINCT c.caseid, i.indi_drug_seq AS drug_seq,
                upper(trim(i.indi_pt)) AS indication
         FROM indi i JOIN cases c
           ON i.primaryid = c.primaryid AND i.caseid = c.caseid
         WHERE trim(i.indi_pt) <> ''
-    """)
-    con.execute("""
-        CREATE OR REPLACE TEMP TABLE outcomes AS
+    """, out_dir)
+    _materialise(con, "outcomes", """
         SELECT DISTINCT c.caseid, upper(trim(o.outc_cod)) AS outcome
         FROM outc o JOIN cases c
           ON o.primaryid = c.primaryid AND o.caseid = c.caseid
         WHERE trim(o.outc_cod) <> ''
-    """)
+    """, out_dir)
 
-    for name in ("cases", "drug_ingredients", "reactions", "indications", "outcomes"):
-        con.execute(f"COPY {name} TO '{os.path.join(out_dir, name + '.parquet')}' (FORMAT parquet)")
     return stats, con
 
 
 if __name__ == "__main__":
     root = os.environ.get("FAERS_ROOT", "data/faers")
     out = os.environ.get("FAERS_OUT", "data/faers_parquet")
-    quarters = sys.argv[1:] or ["2026Q1"]
+    # with no arguments, every quarter present under FAERS_ROOT
+    quarters = sys.argv[1:] or sorted(
+        d for d in os.listdir(root)
+        if os.path.isdir(os.path.join(root, d, "ascii")))
+    print(f"building {len(quarters)} quarters: {quarters[0]} to {quarters[-1]}")
     stats, _ = build([os.path.join(root, q) for q in quarters], out)
     width = max(len(k) for k in stats)
     for k, v in stats.items():
