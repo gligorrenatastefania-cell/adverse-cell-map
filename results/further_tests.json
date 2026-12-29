@@ -1,86 +1,152 @@
 {
  "detection": {
   "all": {
-   "top1": 0.15480427046263345,
-   "n": 562
+   "top1": 0.16258570029382957,
+   "n": 1021
   },
   "well detected": {
-   "top1": 0.15430861723446893,
-   "n": 499
+   "top1": 0.16149732620320856,
+   "n": 935
   }
  },
  "label_truth": {
   "cardiac": {
-   "auc": 0.5083890281258703,
-   "n_labelled": 342,
-   "n_not": 168
+   "auc": 0.475159231037692,
+   "n_labelled": 614,
+   "n_not": 224
   },
   "renal": {
-   "auc": 0.4706828345373237,
-   "n_labelled": 323,
-   "n_not": 180
+   "auc": 0.46362670054248845,
+   "n_labelled": 557,
+   "n_not": 277
   },
   "hepatic": {
-   "auc": 0.5219742618217021,
-   "n_labelled": 331,
-   "n_not": 181
+   "auc": 0.5471491228070176,
+   "n_labelled": 570,
+   "n_not": 276
   },
   "respiratory": {
-   "auc": 0.5597200880435234,
-   "n_labelled": 398,
-   "n_not": 121
+   "auc": 0.539098274040155,
+   "n_labelled": 668,
+   "n_not": 187
   },
   "gastro": {
-   "auc": 0.5,
-   "n_labelled": 428,
-   "n_not": 63
+   "auc": 0.45963528667931186,
+   "n_labelled": 742,
+   "n_not": 81
   },
   "neuro": {
-   "auc": 0.4860869565217391,
-   "n_labelled": 450,
-   "n_not": 69
+   "auc": 0.4878243484264427,
+   "n_labelled": 764,
+   "n_not": 91
   },
   "skin": {
-   "auc": 0.41355275096923205,
-   "n_labelled": 449,
-   "n_not": 27
+   "auc": 0.4522192475693955,
+   "n_labelled": 755,
+   "n_not": 47
   },
   "ocular": {
-   "auc": 0.5554438915274018,
-   "n_labelled": 323,
-   "n_not": 191
-  },
-  "muscular": {
-   "auc": 0.45571370750134915,
-   "n_labelled": 218,
+   "auc": 0.5483570374516589,
+   "n_labelled": 578,
    "n_not": 272
   },
+  "muscular": {
+   "auc": 0.47714411810937934,
+   "n_labelled": 382,
+   "n_not": 433
+  },
   "haematologic": {
-   "auc": 0.6135900601944745,
-   "n_labelled": 209,
-   "n_not": 310
+   "auc": 0.5757189671423248,
+   "n_labelled": 411,
+   "n_not": 444
   },
   "endocrine": {
-   "auc": 0.5822767961132741,
-   "n_labelled": 189,
-   "n_not": 318
+   "auc": 0.5880771260906015,
+   "n_labelled": 301,
+   "n_not": 535
   }
  },
  "distribution": {
   "all": {
-   "rho_neuro": -0.051821865899496965,
-   "n": 420,
-   "p": 0.28872350023636945
+   "rho_neuro": -0.07695748034496983,
+   "n": 828,
+   "p": 0.026530746526862346,
+   "top1": 0.16908212560386474,
+   "random_top1": 0.10507246376811594,
+   "n_top1": 828
   },
   "brain-penetrant (>=3 of 4)": {
-   "rho_neuro": -0.044338964642958015,
-   "n": 157,
-   "p": 0.580565371829813
+   "rho_neuro": -0.06799923885098756,
+   "n": 362,
+   "p": 0.19594601329291694,
+   "top1": 0.143646408839779,
+   "random_top1": 0.10220994475138122,
+   "n_top1": 362
   },
   "not penetrant (<=1 of 4)": {
-   "rho_neuro": -0.18650236424836455,
-   "n": 161,
-   "p": 0.01667920147450332
+   "rho_neuro": -0.11547150472900106,
+   "n": 272,
+   "p": 0.05611159292691811,
+   "top1": 0.19852941176470587,
+   "random_top1": 0.06985294117647059,
+   "n_top1": 272
+  }
+ },
+ "independence": {
+  "cardiac": {
+   "rho_per_drug": -0.13007634413770985,
+   "rho_per_target": -0.12659398241928627,
+   "n_targets": 403
+  },
+  "renal": {
+   "rho_per_drug": -0.004191099426555204,
+   "rho_per_target": 0.007877107079904954,
+   "n_targets": 401
+  },
+  "hepatic": {
+   "rho_per_drug": 0.13263601865174102,
+   "rho_per_target": 0.23264489008920564,
+   "n_targets": 407
+  },
+  "respiratory": {
+   "rho_per_drug": 0.08373921782472081,
+   "rho_per_target": 0.02135961288449647,
+   "n_targets": 414
+  },
+  "gastro": {
+   "rho_per_drug": 0.1180826314504786,
+   "rho_per_target": 0.04273900759004975,
+   "n_targets": 397
+  },
+  "neuro": {
+   "rho_per_drug": -0.005260055746994607,
+   "rho_per_target": 0.03603423212466535,
+   "n_targets": 414
+  },
+  "skin": {
+   "rho_per_drug": 0.1892891491889604,
+   "rho_per_target": 0.167634537903915,
+   "n_targets": 387
+  },
+  "ocular": {
+   "rho_per_drug": 0.12519196626494278,
+   "rho_per_target": 0.08640766749724152,
+   "n_targets": 410
+  },
+  "muscular": {
+   "rho_per_drug": -0.03018339984221607,
+   "rho_per_target": -0.08266615606061771,
+   "n_targets": 389
+  },
+  "haematologic": {
+   "rho_per_drug": 0.18633344745354008,
+   "rho_per_target": 0.20311636849297354,
+   "n_targets": 413
+  },
+  "endocrine": {
+   "rho_per_drug": -6.462425527003041e-05,
+   "rho_per_target": -0.032786504328278405,
+   "n_targets": 404
   }
  }
 }

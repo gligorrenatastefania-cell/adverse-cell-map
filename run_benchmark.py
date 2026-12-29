@@ -20,7 +20,7 @@ for cid, v in drugs.items():
     frac, total = score.organ_report_fractions(counts)
     if frac is None:
         continue
-    rows.append({"drug": v["name"], "chembl_id": cid, "n_reports": total,
+    rows.append({"drug": v["name"], "chembl_id": cid, "n_event_mentions": total,
                  "n_targets": len({t["gene"] for t in v["targets"]}),
                  "score": score.organ_scores([t["gene"] for t in v["targets"]], EXPR),
                  "frac": frac})
@@ -36,7 +36,7 @@ print(f"  random organ                  {rnd:.3f}")
 print(f"  always answer '{guess}'{' ' * max(1, 16 - len(guess))}{triv:.3f}")
 
 per_organ = {}
-print(f"\n{'organ':14s} {'rho':>7s} {'p':>10s} {'n':>5s}")
+print(f"\n{'organ':14s} {'rho':>7s} {'p':>10s} {'p adj':>10s} {'n':>5s}")
 for organ in ORGAN_TISSUES:
     sub = [r for r in rows if r["score"][organ] is not None]
     if len(sub) < 30:
@@ -44,8 +44,10 @@ for organ in ORGAN_TISSUES:
     rho = stats.spearman([r["score"][organ] for r in sub],
                          [r["frac"][organ] for r in sub])
     p = stats.spearman_p(rho, len(sub))
-    per_organ[organ] = {"rho": rho, "p": p, "n": len(sub)}
-    print(f"{organ:14s} {rho:7.3f} {p:10.2g} {len(sub):5d}")
+    # eleven organs are tested at once, so the p value is corrected for that
+    p_adj = min(1.0, p * len(ORGAN_TISSUES))
+    per_organ[organ] = {"rho": rho, "p": p, "p_bonferroni": p_adj, "n": len(sub)}
+    print(f"{organ:14s} {rho:7.3f} {p:10.2g} {p_adj:10.2g} {len(sub):5d}")
 
 json.dump({"n_drugs": len(rows),
            "top1": {"model": model, "random": rnd,

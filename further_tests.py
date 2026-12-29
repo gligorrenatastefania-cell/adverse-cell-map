@@ -118,10 +118,49 @@ for label, keep in (("all", lambda r: True),
         continue
     rho = stats.spearman([r["score"]["neuro"] for r in sub],
                          [r["frac"]["neuro"] for r in sub])
+    acc, n_acc = stats.top1_accuracy(sub)
+    rnd, _ = stats.random_baseline(sub)
     t5[label] = {"rho_neuro": rho, "n": len(sub),
-                 "p": stats.spearman_p(rho, len(sub))}
-    print(f"  {label:28s} n={len(sub):4d}  rho(nervous system)={rho:+.3f}")
+                 "p": stats.spearman_p(rho, len(sub)),
+                 "top1": acc, "random_top1": rnd, "n_top1": n_acc}
+    print(f"  {label:28s} n={len(sub):4d}  rho(nervous system)={rho:+.3f}"
+          f"  top1={acc:.3f} (random {rnd:.3f})")
 out["distribution"] = t5
 
 json.dump(out, open(os.path.join(OUT, "further_tests.json"), "w"), indent=1)
 print(f"\nwritten to {os.path.join(OUT, 'further_tests.json')}")
+
+# ---------------------------------------------------------------- test 6
+print("\nTEST 6 - are the drugs independent observations?")
+print("Most of these drugs have one mapped target and many share it, so the")
+print("correlations above count the same biology more than once. Collapse every")
+print("drug with the same target set into one point and measure again.\n")
+
+by_target = {}
+for r in rows:
+    genes = tuple(sorted({t["gene"] for t in drugs[r["chembl_id"]]["targets"]}))
+    by_target.setdefault(genes, []).append(r)
+print(f"  {len(rows)} drugs collapse to {len(by_target)} distinct target sets")
+t6 = {}
+print(f"\n  {'organ':14s} {'rho (drugs)':>12s} {'rho (targets)':>14s} {'n':>5s}")
+for organ in ORGAN_TISSUES:
+    sub = [r for r in rows if r["score"][organ] is not None]
+    if len(sub) < 30:
+        continue
+    rho_drug = stats.spearman([r["score"][organ] for r in sub],
+                              [r["frac"][organ] for r in sub])
+    xs, ys = [], []
+    for _genes, group in by_target.items():
+        g = [r for r in group if r["score"][organ] is not None]
+        if not g:
+            continue
+        xs.append(g[0]["score"][organ])                       # identical within a set
+        ys.append(sum(r["frac"][organ] for r in g) / len(g))
+    rho_tgt = stats.spearman(xs, ys) if len(xs) >= 30 else None
+    t6[organ] = {"rho_per_drug": rho_drug, "rho_per_target": rho_tgt, "n_targets": len(xs)}
+    if rho_tgt is not None:
+        print(f"  {organ:14s} {rho_drug:12.3f} {rho_tgt:14.3f} {len(xs):5d}")
+out["independence"] = t6
+
+json.dump(out, open(os.path.join(OUT, "further_tests.json"), "w"), indent=1)
+print(f"\nwritten again to {os.path.join(OUT, 'further_tests.json')}")

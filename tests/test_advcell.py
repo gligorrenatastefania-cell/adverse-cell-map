@@ -42,6 +42,39 @@ def test_top1_and_baselines_on_a_tiny_set():
     assert n2 == 2 and guess in ("a", "b") and abs(triv - 0.5) < 1e-9
 
 
+def test_a_gene_with_no_expression_anywhere_scores_nothing():
+    """Ties used to be ranked by file order, so an undetected gene could be handed
+    the top rank in whichever organ happened to come last."""
+    gene = {"UBERON:0000948": {"CL:1": {"me": 0.0, "pc": 0.0, "n": 500},
+                               "CL:2": {"me": 0.0, "pc": 0.0, "n": 500}},
+            "UBERON:0002113": {"CL:3": {"me": 0.0, "pc": 0.0, "n": 500},
+                               "CL:4": {"me": 0.0, "pc": 0.0, "n": 500}}}
+    with tempfile.TemporaryDirectory() as d:
+        json.dump(gene, open(os.path.join(d, "G.json"), "w"))
+        sc = score.organ_scores(["G"], d)
+    assert all(v is None for v in sc.values())
+
+
+def test_equal_expression_gets_equal_rank_whatever_the_file_order():
+    a = {"UBERON:0000948": {"CL:1": {"me": 1.0, "pc": 0.5, "n": 500}},
+         "UBERON:0002113": {"CL:2": {"me": 1.0, "pc": 0.5, "n": 500}}}
+    b = {"UBERON:0002113": {"CL:2": {"me": 1.0, "pc": 0.5, "n": 500}},
+         "UBERON:0000948": {"CL:1": {"me": 1.0, "pc": 0.5, "n": 500}}}
+    scores = []
+    for gene in (a, b):
+        with tempfile.TemporaryDirectory() as d:
+            json.dump(gene, open(os.path.join(d, "G.json"), "w"))
+            scores.append(score.organ_scores(["G"], d))
+    assert scores[0]["cardiac"] == scores[0]["renal"]
+    assert scores[0] == scores[1]
+
+
+def test_an_event_naming_two_systems_is_counted_in_neither():
+    assert score.classify_term("CARDIAC ASTHMA") is None
+    assert score.classify_term("TACHYCARDIA") == "cardiac"
+    assert score.classify_term("SOMETHING UNRELATED") is None
+
+
 def test_drug_with_too_few_reports_is_not_graded():
     frac, total = score.organ_report_fractions({"NAUSEA": 10})
     assert frac is None and total == 10

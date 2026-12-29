@@ -1,78 +1,80 @@
 # adverse-cell-map
 
-**Does the cell-type expression of a drug's target predict the organ where its adverse effects appear?**
+**Does the cell-type expression of a drug's target predict the organ where its adverse effects are reported?**
 
-A benchmark on 562 approved drugs says: barely, and only where the effect is local.
+A benchmark on 1,021 approved drugs says: weakly, and only for some organs.
 
-This repository is the test of an idea that is widely used but, as far as I can tell,
-never measured at scale. A drug acts where its molecular target is expressed, so if the
-target is also expressed in the heart or the kidney, that is where unwanted effects
-should appear. Tools such as
-[drug2cell](https://github.com/Teichlab/drug2cell) score cell types this way and report
-convincing case studies; its authors propose applying the idea to whole-body atlases to
-predict adverse effects. This repository does that, on every approved drug whose target
-could be mapped, and grades the answer against what is actually reported to regulators.
+This repository tests an idea that is widely used but, as far as I can tell, rarely
+measured at scale. A drug acts where its molecular target is expressed, so if the target
+is also expressed in the heart or the kidney, that is where unwanted effects should
+appear. Tools such as [drug2cell](https://github.com/Teichlab/drug2cell) score cell types
+this way and report convincing case studies; its authors propose applying the idea to
+whole-body atlases to predict adverse effects. This repository does that, on every
+approved drug whose target could be mapped, and grades the answer against what is actually
+reported to regulators.
 
 ## Result
 
 ![top-1 accuracy against the baselines](results/top1_accuracy.png)
 
-Asked which organ class a drug's reports mostly fall in, the target-expression score is
-right 15.5 % of the time. That beats picking an organ at random (9.3 %), so the idea is
-not empty. It is beaten decisively by answering "gastrointestinal" every single time
-(43.1 %), because nausea and diarrhoea are reported for almost every drug.
+Asked which organ class a drug's reported events mostly fall in, the target-expression
+score is right 16.3 % of the time. That beats picking an organ at random (9.2 %), so the
+idea is not empty. It is beaten decisively by answering "gastrointestinal" every single
+time (41.9 %), because nausea and diarrhoea are reported for almost every drug.
 
 ![per-organ correlation](results/per_organ_correlation.png)
 
-Per organ, the score works where the effect is local and the treated disease does not
-produce the same events: skin (ρ = 0.187, p = 1.5·10⁻⁵) and eye (ρ = 0.180, p = 1.6·10⁻⁵).
-It is significantly **negative** for the heart (ρ = −0.114, p = 0.007): drugs with a high
-cardiac score are largely the drugs given to cardiac patients, so their cardiac reports
-come from the disease rather than from the drug.
+Per organ, with p values corrected for testing eleven organs at once, the score holds up
+for skin (ρ = 0.189), blood (0.186), liver (0.133), eye (0.125) and the gut (0.118). It is
+significantly **negative** for the heart (ρ = −0.130): drugs with a high cardiac score are
+largely the drugs given to cardiac patients, so their cardiac reports come from the
+disease rather than from the drug. Kidney, nervous system, muscle and endocrine show
+nothing at all.
 
-## Two explanations, both tested, both rejected
+The correlations are real but small. None of them would support a prediction about an
+individual drug.
 
-`confounding_tests.py` runs them; `results/confounding_tests.json` holds the output.
+## Six explanations, tested
+
+`confounding_tests.py` and `further_tests.py` run these; the outputs are in `results/`.
 
 **1. Indication confounding.** Dropping, for each organ, the drugs whose ATC class is
 prescribed for that organ system should repair the correlation if reports simply follow
-the disease. It does not: the heart moves only from −0.114 to −0.074, and skin falls from
-0.187 to 0.107.
+the disease. It barely moves: the heart goes from −0.130 to −0.114.
 
 **2. Atlas coverage bias.** An organ represented by many cell types wins a
 max-over-cell-types score by chance alone. Scoring organs by a cell-weighted mean and
-ranking organs within each gene makes things worse, not better: top-1 drops to 9.1 %,
-level with random.
-
-## Three more explanations, also tested, also rejected
-
-`further_tests.py` runs these; `results/further_tests.json` holds the output.
+ranking organs within each gene makes things worse: top-1 drops from 16.3 % to 12.5 %.
 
 **3. Unreliable detection of the target.** Keeping only drugs whose target is clearly
-detected somewhere in the atlas (seen in more than a quarter of the cells of at least one
-cell type) changes nothing: top-1 goes from 15.5 % to 15.4 %.
+detected somewhere in the atlas changes nothing: 16.1 % against 16.3 %.
 
 **4. A cleaner ground truth.** Spontaneous reports are confounded by the treated disease,
 so the study was repeated against the official label, which is the regulator's own
-attribution. On 522 drugs with usable label text, the score separates labelled from
-unlabelled organs at an AUC of 0.41 to 0.61, that is barely above chance, and for skin it
-is *below* chance. Labels turn out to be a poor discriminative truth of their own: they
-mention gastrointestinal effects for 428 of 491 drugs.
+attribution. On 858 drugs with usable label text the score separates labelled from
+unlabelled organs at an AUC of 0.45 to 0.59, barely above chance. Labels turn out to be a
+poor discriminative truth of their own: they mention gastrointestinal effects for 742 of
+823 drugs.
 
 **5. Does the drug reach the organ?** Expression says nothing about distribution. For the
 nervous system this is testable: keeping only drugs whose chemistry suggests they cross
-into the brain should improve the neurological correlation. It does not (ρ = −0.04 for
-penetrant drugs, −0.19 for non-penetrant ones), and restricting the whole benchmark to
-them drops top-1 to chance.
+into the brain should improve the neurological correlation. It does not (ρ = −0.068 for
+penetrant drugs against −0.115 for non-penetrant ones).
+
+**6. Are the drugs independent observations?** Most of these drugs have one mapped target
+and many share it, so the correlations count the same biology more than once. Collapsing
+the 1,021 drugs into their 416 distinct target sets leaves the main findings standing:
+liver 0.233, blood 0.203, skin 0.168, heart −0.127. The respiratory and gut correlations
+do not survive, so those two were largely pseudo-replication.
 
 ## What this adds up to
 
-Five explanations, five rejections. On public data at this granularity, the expression of
-a drug's target across cell types does not tell you in which organ its adverse effects
-will appear — except weakly, for organs where the effect is local and the treated disease
-does not produce the same events. The case studies in the literature are real; they do not
-generalise. Anyone building on this idea should measure that first, which is what this
-repository is for.
+The hypothesis is not empty and it is not enough. Target expression carries real
+information about skin, blood, liver and eye effects, survives collapsing drugs onto their
+targets, and is useless or misleading for the heart, kidney, nervous system and muscle.
+None of the five obvious repairs rescues the organs where it fails. The case studies in
+the literature are real; what this measures is how far they generalise, which is not very
+far.
 
 ## What the pipeline does
 
@@ -81,25 +83,41 @@ repository is for.
 | `build_drug_table.py` | ChEMBL `mechanism` | 1,575 approved drugs → target genes, each signed agonist (+) or inhibitor (−) |
 | `fetch_expression.py` | CZ CELLxGENE expression API | mean expression and fraction of expressing cells per (tissue, cell type) for 1,001 target genes, 61 tissues |
 | `fetch_faers.py` | openFDA (FAERS) | reported adverse events per drug |
-| `run_benchmark.py` | — | organ scores, organ report shares, the accuracy table and per-organ correlations |
-| `confounding_tests.py` | ChEMBL ATC | the two tests above |
+| `fetch_labels.py` | openFDA drug labels | the official adverse-reaction text per drug |
+| `run_benchmark.py` | — | organ scores, organ event shares, the accuracy table and per-organ correlations |
+| `confounding_tests.py`, `further_tests.py` | ChEMBL ATC and properties | the six tests above |
 
 No atlas download is needed: the expression API answers one gene at a time, about 1 MB
-each, so the whole study fits on a laptop. ChEMBL's public API is slow (~25 s per call)
-and openFDA allows 1,000 calls a day without a key, so every step caches to disk and can
-be stopped and resumed.
+each, so the whole study fits on a laptop. ChEMBL's public API is slow (~25 s per call), so
+every step caches to disk and can be stopped and resumed.
+
+### What a "report" is here, exactly
+
+This matters, and it is easy to get wrong. openFDA is asked for the number of reports
+mentioning each adverse-event term, and those counts are then added up. **The total counts
+mentions, not reports**: one report listing nausea, dizziness and headache contributes
+three. The per-organ figures are therefore shares of reported events, not incidence, and
+only the 200 most frequent terms per drug are retrieved, so the tail is missing. FDA also
+states plainly that a drug and an event appearing in the same report does not establish
+that the drug caused the event. Nothing here is a causal claim, and the field is called
+`n_event_mentions` rather than `n_reports` for that reason.
 
 ### Design decisions worth knowing
 
 - **Scores are percentile ranks, not raw expression**, so a gene that is loud everywhere
   does not win every organ.
+- **Equal expression values get equal ranks.** Ranking by position would settle ties by the
+  order the atlas happens to return tissues in. This was a bug in the first version: a gene
+  with no expression anywhere could be handed the top rank in one organ.
+- **Cell types where the gene is not detected are left out, not ranked at the bottom**, and
+  an organ with no detected target scores nothing rather than zero.
 - **An organ takes its most affected cell type**, and a drug's targets are then averaged,
   so having many targets is not rewarded by itself.
 - **Cell types below 100 cells are dropped**, and the ontology root (`CL:0000000`) and the
   per-tissue totals are excluded — both would otherwise outrank every real cell type.
-- **A drug needs at least 200 reports** before it is graded.
-- **Organ classes do not share event terms**, so one report is never counted twice; a unit
-  test enforces this.
+- **An event naming two systems is counted in neither.** `CARDIAC ASTHMA` matches both the
+  heart and the lung, and counting it twice would make two organs rise on one report.
+- **A drug needs at least 200 event mentions** before it is graded.
 - **Adverse event terms are matched by a curated keyword list** (`src/advcell/organs.py`),
   because MedDRA's own hierarchy is licensed and cannot be shipped here.
 
@@ -111,16 +129,28 @@ make            # the whole pipeline, cached in ./data
 make test       # unit tests
 ```
 
-The first full run takes a few hours, most of it waiting on ChEMBL, and needs two days of
-openFDA budget for the full drug list.
+The first full run takes a few hours, most of it waiting on ChEMBL.
 
 ## Limitations
 
-- Reports in FAERS name every drug a patient took, so attribution to one drug is noisy.
-- Report volume reflects attention and litigation as much as biology.
-- The organ-to-event mapping is mine, not an official one.
-- The atlas covers some organs far better than others; the enteric nervous system, where
-  several of these drugs act, is barely present.
+These are the ones I know about and have not fixed.
+
+- **Event terms are matched by keyword, not by a medical ontology.** A validated
+  term-to-organ mapping would be better than my keyword lists, and ambiguous terms are
+  dropped rather than adjudicated.
+- **Label text is matched the same way**, so a sentence saying an effect was *not* observed
+  counts as if it were.
+- **RNA is not protein.** The atlas measures transcripts; the drug binds a protein.
+- **The direction of the effect is collected but not used in the score.** Agonist and
+  inhibitor are recorded per target and have opposite clinical meaning; the score treats
+  them alike.
+- **Brain penetration is approximated** from four physicochemical rules of thumb, not from
+  measured distribution data.
+- **Reports reflect attention, prescription volume and litigation**, not only biology.
+- **The data sources are live.** ChEMBL, CELLxGENE and openFDA all change under the same
+  URLs, so a rerun months from now will not reproduce these numbers exactly.
+- **The drug set is whatever could be mapped**, which skews towards small molecules with a
+  single well-annotated target.
 
 ## Data sources
 
