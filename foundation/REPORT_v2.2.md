@@ -193,7 +193,23 @@ Two changes to the matching itself:
   CILEXETIL`); `CILEXETIL`, `MEDOXOMIL`, `AXETIL`, `DISOPROXIL` and others were
   added, which recovered candesartan, olmesartan and cefuroxime among others.
 
-## 7. Reproducibility
+## 7. What is in the archive, so the audit can go further
+
+The audit could not reproduce the processing because the archive carried no
+intermediate data. Three files now travel with it, and every number in sections
+3 to 5 can be recomputed from them without downloading 2.86 GB of FAERS:
+
+* `results/drug_organ_signals_suspect.csv` — all 24,514 organ-level signals
+  with the full 2x2 table (a, b, c, d) and ROR and PRR with their limits, so
+  the disproportionality arithmetic can be checked line by line;
+* `results/event_mapping_full.csv` — all 23,120 reported terms with their
+  assignment, state and source;
+* `results/drug_mapping_audit.csv` — the stratified sample of drug matches.
+
+`results/statistics_v22.json`, `results/stratified.json` and
+`results/old_vs_new.json` hold every figure quoted here.
+
+## 8. Reproducibility
 
 * `requirements.txt` now pins `duckdb==2.0.1` and `pytest==9.1.1`.
 * `make foundation` runs the whole Phase 1 pipeline; `make quarters` downloads
@@ -209,7 +225,7 @@ Two changes to the matching itself:
   that once filled the benchmark with single-target drugs.
 * **51 tests**, 18 of them regression tests written for the faults above.
 
-## 8. What is still open
+## 9. What is still open
 
 * The term mapping is keyword-based and awaits a pharmacist's pass over
   `results/event_mapping_full.csv`; 18 % of reported events are still unmapped
@@ -227,7 +243,7 @@ Two changes to the matching itself:
 * Everything here is a reporting association. Not causation, not an incidence,
   not a risk for any individual patient.
 
-## 9. Proposal for the next stage
+## 10. Proposal for the next stage
 
 Phase 2, the integrated biological atlas, with two conditions carried over from
 this version: the vascular expression layer, so the twelfth organ can be
