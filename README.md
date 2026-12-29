@@ -76,6 +76,29 @@ None of the five obvious repairs rescues the organs where it fails. The case stu
 the literature are real; what this measures is how far they generalise, which is not very
 far.
 
+## Phase 1: the data foundation (`foundation/`)
+
+The results above were computed from openFDA's aggregate term counts, which
+count event *mentions* and mix every role a drug can play in a report. The
+project is being rebuilt from the FDA's own quarterly case-level files, so that
+a case counts once and a drug reported as a suspect is told apart from one taken
+alongside. That work lives in `foundation/`, does not touch the code above, and
+is documented in:
+
+* [`PROTOCOL.md`](PROTOCOL.md) — the protocol, written before the work
+* [`DECISIONS.md`](DECISIONS.md) — every methodological decision and correction, dated
+* [`foundation/REPORT.md`](foundation/REPORT.md) — what was built, the numbers, the problems found, the tests, and the old methodology against the new one
+
+The short version of the comparison, on the 930 drugs both can grade: the liver
+association holds (ρ +0.134), the blood association strengthens (+0.189 →
++0.264), the skin association halves (+0.177 → +0.097), and the negative
+correlation for the heart — which five tests in v2 tried to explain — largely
+disappears (−0.148 → −0.063, not significant), because it was partly an artefact
+of counting mentions.
+
+A disproportionality signal is not a causal relation and not a risk for any
+individual patient.
+
 ## What the pipeline does
 
 | step | source | what comes out |
