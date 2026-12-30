@@ -1,0 +1,950 @@
+{
+ "n_drugs": 343,
+ "n_positive": 138,
+ "n_groups": 201,
+ "folds": 5,
+ "n_bootstrap": 2000,
+ "label": "label_strict",
+ "models": {
+  "majority_class": {
+   "algorithm": "baseline",
+   "auprc": 0.40233236151603496,
+   "auroc": 0.5,
+   "brier": 0.24046103239296554,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.34017595307917886,
+    "ci_high": 0.4716981132075472
+   },
+   "auroc_ci": {
+    "ci_low": 0.5,
+    "ci_high": 0.5
+   }
+  },
+  "molecular_weight_only": {
+   "algorithm": "baseline",
+   "auprc": 0.3797817503979363,
+   "auroc": 0.48874160480735246,
+   "brier": 0.24945470474660789,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.3048625418968914,
+    "ci_high": 0.516251106212634
+   },
+   "auroc_ci": {
+    "ci_low": 0.4113288426209431,
+    "ci_high": 0.5784313725490196
+   }
+  },
+  "chemistry::logistic": {
+   "algorithm": "logistic",
+   "blocks": [
+    "chem"
+   ],
+   "n_features": 1044,
+   "auprc": 0.5755142526682122,
+   "auroc": 0.6985860728172499,
+   "brier": 0.2749011246581862,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.4747280214358435,
+    "ci_high": 0.691427996124593
+   },
+   "auroc_ci": {
+    "ci_low": 0.629266862170088,
+    "ci_high": 0.7554242675511332
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.004199718693245646,
+     "observed": 0.15942028985507245,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.04937779764114276,
+     "observed": 0.2608695652173913,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2635457920642874,
+     "observed": 0.43478260869565216,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.743107323092919,
+     "observed": 0.5882352941176471,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.9830201056996122,
+     "observed": 0.5735294117647058,
+     "n": 68
+    }
+   ]
+  },
+  "chemistry::random_forest": {
+   "algorithm": "random_forest",
+   "blocks": [
+    "chem"
+   ],
+   "n_features": 1044,
+   "auprc": 0.650051721393051,
+   "auroc": 0.7459879816189466,
+   "brier": 0.2063084333447625,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.5587619091561138,
+    "ci_high": 0.7467552821249516
+   },
+   "auroc_ci": {
+    "ci_low": 0.6889797507788162,
+    "ci_high": 0.797838756677999
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.26465341506073464,
+     "observed": 0.10144927536231885,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.38207806277732625,
+     "observed": 0.2753623188405797,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.46684015097226755,
+     "observed": 0.42028985507246375,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.5417906952260554,
+     "observed": 0.5147058823529411,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.6575003075416876,
+     "observed": 0.7058823529411765,
+     "n": 68
+    }
+   ]
+  },
+  "chemistry::gradient_boosting": {
+   "algorithm": "gradient_boosting",
+   "blocks": [
+    "chem"
+   ],
+   "n_features": 1044,
+   "auprc": 0.6197438992334896,
+   "auroc": 0.7259102156238953,
+   "brier": 0.23823093536839882,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.515088982043554,
+    "ci_high": 0.732197413002465
+   },
+   "auroc_ci": {
+    "ci_low": 0.663179827358932,
+    "ci_high": 0.7863477698771817
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.011576809616230015,
+     "observed": 0.17391304347826086,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.07298572714087086,
+     "observed": 0.2028985507246377,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2599635575001011,
+     "observed": 0.463768115942029,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.6170207110192327,
+     "observed": 0.4852941176470588,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.9422104207779941,
+     "observed": 0.6911764705882353,
+     "n": 68
+    }
+   ]
+  },
+  "chemistry_molecular::logistic": {
+   "algorithm": "logistic",
+   "blocks": [
+    "chem",
+    "mol"
+   ],
+   "n_features": 1061,
+   "auprc": 0.614541614590064,
+   "auroc": 0.7320607988688582,
+   "brier": 0.25216363516797186,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.5140512759343255,
+    "ci_high": 0.722980693571243
+   },
+   "auroc_ci": {
+    "ci_low": 0.6671853926755887,
+    "ci_high": 0.7891260162601625
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.004146995143490176,
+     "observed": 0.11594202898550725,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.04708559062356266,
+     "observed": 0.2898550724637681,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2695967698202328,
+     "observed": 0.4057971014492754,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.7429811103267715,
+     "observed": 0.5735294117647058,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.9856390638070623,
+     "observed": 0.6323529411764706,
+     "n": 68
+    }
+   ]
+  },
+  "chemistry_molecular::random_forest": {
+   "algorithm": "random_forest",
+   "blocks": [
+    "chem",
+    "mol"
+   ],
+   "n_features": 1061,
+   "auprc": 0.7194511758847195,
+   "auroc": 0.7990102509720749,
+   "brier": 0.18617087592564824,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.6246222154539227,
+    "ci_high": 0.8127367148681722
+   },
+   "auroc_ci": {
+    "ci_low": 0.7393083950460999,
+    "ci_high": 0.8594257960910267
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.22549620407031123,
+     "observed": 0.057971014492753624,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.3477222057437128,
+     "observed": 0.17391304347826086,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.4496917232856439,
+     "observed": 0.4927536231884058,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.5489068926744726,
+     "observed": 0.5882352941176471,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.7224439411001979,
+     "observed": 0.7058823529411765,
+     "n": 68
+    }
+   ]
+  },
+  "chemistry_molecular::gradient_boosting": {
+   "algorithm": "gradient_boosting",
+   "blocks": [
+    "chem",
+    "mol"
+   ],
+   "n_features": 1061,
+   "auprc": 0.7029638620555901,
+   "auroc": 0.7829621774478615,
+   "brier": 0.21789558931975678,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.605289165895974,
+    "ci_high": 0.7963169010122754
+   },
+   "auroc_ci": {
+    "ci_low": 0.7264394288346385,
+    "ci_high": 0.8395167895167895
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.0048648286107885255,
+     "observed": 0.08695652173913043,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.043443745365715325,
+     "observed": 0.2463768115942029,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.22308532641148993,
+     "observed": 0.42028985507246375,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.6845537813894412,
+     "observed": 0.5441176470588235,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.961483691753142,
+     "observed": 0.7205882352941176,
+     "n": 68
+    }
+   ]
+  },
+  "cellular::logistic": {
+   "algorithm": "logistic",
+   "blocks": [
+    "cell"
+   ],
+   "n_features": 96,
+   "auprc": 0.5827827717900027,
+   "auroc": 0.692806645457759,
+   "brier": 0.22272337024310673,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.4953801991566372,
+    "ci_high": 0.6926428376016507
+   },
+   "auroc_ci": {
+    "ci_low": 0.6300705467372135,
+    "ci_high": 0.7574167788662426
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.1072284300003102,
+     "observed": 0.11594202898550725,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.3915948211259419,
+     "observed": 0.36231884057971014,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.5113230140655971,
+     "observed": 0.5072463768115942,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.6235213237869556,
+     "observed": 0.3382352941176471,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.8234335729767206,
+     "observed": 0.6911764705882353,
+     "n": 68
+    }
+   ]
+  },
+  "cellular::random_forest": {
+   "algorithm": "random_forest",
+   "blocks": [
+    "cell"
+   ],
+   "n_features": 96,
+   "auprc": 0.6547630871776295,
+   "auroc": 0.7637857900318133,
+   "brier": 0.19176716912887698,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.562889059266522,
+    "ci_high": 0.7683909129473325
+   },
+   "auroc_ci": {
+    "ci_low": 0.6998115793079823,
+    "ci_high": 0.8338105263157896
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.14342058328788665,
+     "observed": 0.043478260869565216,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.3583935428359839,
+     "observed": 0.34782608695652173,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.5003524642907453,
+     "observed": 0.463768115942029,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.5989709460739254,
+     "observed": 0.38235294117647056,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.7761635988119772,
+     "observed": 0.7794117647058824,
+     "n": 68
+    }
+   ]
+  },
+  "cellular::gradient_boosting": {
+   "algorithm": "gradient_boosting",
+   "blocks": [
+    "cell"
+   ],
+   "n_features": 96,
+   "auprc": 0.6265652877224739,
+   "auroc": 0.7402262283492401,
+   "brier": 0.2163336700044939,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.5378029667496972,
+    "ci_high": 0.7346419052105527
+   },
+   "auroc_ci": {
+    "ci_low": 0.6788999766118344,
+    "ci_high": 0.8066363815919415
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.007142014671020819,
+     "observed": 0.057971014492753624,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.12203583609836732,
+     "observed": 0.3188405797101449,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.3844064345878264,
+     "observed": 0.5217391304347826,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.574856539743277,
+     "observed": 0.4117647058823529,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.9466029314669434,
+     "observed": 0.7058823529411765,
+     "n": 68
+    }
+   ]
+  },
+  "integrated::logistic": {
+   "algorithm": "logistic",
+   "blocks": [
+    "chem",
+    "mol",
+    "cell"
+   ],
+   "n_features": 1157,
+   "auprc": 0.6411347595511452,
+   "auroc": 0.7501590668080593,
+   "brier": 0.24220228927744974,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.5441710611600796,
+    "ci_high": 0.7440137044941404
+   },
+   "auroc_ci": {
+    "ci_low": 0.6884960492835142,
+    "ci_high": 0.8055031775962009
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.0037502690184088366,
+     "observed": 0.10144927536231885,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.04978173323144449,
+     "observed": 0.2898550724637681,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2793833049222976,
+     "observed": 0.37681159420289856,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.7566836233863691,
+     "observed": 0.5882352941176471,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.98489653388496,
+     "observed": 0.6617647058823529,
+     "n": 68
+    }
+   ]
+  },
+  "integrated::random_forest": {
+   "algorithm": "random_forest",
+   "blocks": [
+    "chem",
+    "mol",
+    "cell"
+   ],
+   "n_features": 1157,
+   "auprc": 0.72822092199025,
+   "auroc": 0.807847295864263,
+   "brier": 0.18131446839615653,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.634744472897847,
+    "ci_high": 0.8228627762586198
+   },
+   "auroc_ci": {
+    "ci_low": 0.7478260869565218,
+    "ci_high": 0.8690538194444444
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.20071547713623017,
+     "observed": 0.043478260869565216,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.3310647981900849,
+     "observed": 0.2318840579710145,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.4489546038027848,
+     "observed": 0.42028985507246375,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.5609439768280736,
+     "observed": 0.5735294117647058,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.743561188389374,
+     "observed": 0.75,
+     "n": 68
+    }
+   ]
+  },
+  "integrated::gradient_boosting": {
+   "algorithm": "gradient_boosting",
+   "blocks": [
+    "chem",
+    "mol",
+    "cell"
+   ],
+   "n_features": 1157,
+   "auprc": 0.720630798464415,
+   "auroc": 0.8023329798515376,
+   "brier": 0.2030291420979723,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.6243633548574682,
+    "ci_high": 0.812174936927832
+   },
+   "auroc_ci": {
+    "ci_low": 0.7464577576577107,
+    "ci_high": 0.8558709808709808
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.005124090423551454,
+     "observed": 0.043478260869565216,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.04236876310398987,
+     "observed": 0.2318840579710145,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2788112091959658,
+     "observed": 0.391304347826087,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.7169580184642652,
+     "observed": 0.6029411764705882,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.9624532226075663,
+     "observed": 0.75,
+     "n": 68
+    }
+   ]
+  },
+  "integrated_faers::logistic": {
+   "algorithm": "logistic",
+   "blocks": [
+    "chem",
+    "mol",
+    "cell",
+    "faers"
+   ],
+   "n_features": 1161,
+   "auprc": 0.7027774922997486,
+   "auroc": 0.7950159066808059,
+   "brier": 0.2145714234201711,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.6053786750608802,
+    "ci_high": 0.7984273035518776
+   },
+   "auroc_ci": {
+    "ci_low": 0.7395726495726496,
+    "ci_high": 0.8435168195718655
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.003990620060382679,
+     "observed": 0.043478260869565216,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.05311038064431752,
+     "observed": 0.21739130434782608,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2867740685315083,
+     "observed": 0.4927536231884058,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.7396448470095041,
+     "observed": 0.5,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.9852371889768231,
+     "observed": 0.7647058823529411,
+     "n": 68
+    }
+   ]
+  },
+  "integrated_faers::random_forest": {
+   "algorithm": "random_forest",
+   "blocks": [
+    "chem",
+    "mol",
+    "cell",
+    "faers"
+   ],
+   "n_features": 1161,
+   "auprc": 0.8158862907697254,
+   "auroc": 0.8823259102156239,
+   "brier": 0.15160759557479186,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.7382329348272028,
+    "ci_high": 0.8891448008815597
+   },
+   "auroc_ci": {
+    "ci_low": 0.8397005347593582,
+    "ci_high": 0.9242943129929432
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.16389019534580906,
+     "observed": 0.0,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2902733333108827,
+     "observed": 0.15942028985507245,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.4530673922944488,
+     "observed": 0.3188405797101449,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.5935284133830986,
+     "observed": 0.7352941176470589,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.7469212748471961,
+     "observed": 0.8088235294117647,
+     "n": 68
+    }
+   ]
+  },
+  "integrated_faers::gradient_boosting": {
+   "algorithm": "gradient_boosting",
+   "blocks": [
+    "chem",
+    "mol",
+    "cell",
+    "faers"
+   ],
+   "n_features": 1161,
+   "auprc": 0.8281451666843529,
+   "auroc": 0.8889006716154118,
+   "brier": 0.14015060412206043,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.7550483987456508,
+    "ci_high": 0.8947214870339649
+   },
+   "auroc_ci": {
+    "ci_low": 0.8520876240404419,
+    "ci_high": 0.9223662207357859
+   },
+   "calibration": [
+    {
+     "mean_predicted": 0.0014714578850753533,
+     "observed": 0.014492753623188406,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.016162457551126056,
+     "observed": 0.13043478260869565,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.2304954010763209,
+     "observed": 0.30434782608695654,
+     "n": 69
+    },
+    {
+     "mean_predicted": 0.8193974820493031,
+     "observed": 0.7352941176470589,
+     "n": 68
+    },
+    {
+     "mean_predicted": 0.9874583230018937,
+     "observed": 0.8382352941176471,
+     "n": 68
+    }
+   ]
+  }
+ },
+ "cellular_contribution": {
+  "logistic": {
+   "ci_low": 0.005586954911615871,
+   "ci_high": 0.046376114652677436,
+   "point": 0.025323930211500794,
+   "p": 0.007
+  },
+  "random_forest": {
+   "ci_low": -0.006693732098404848,
+   "ci_high": 0.028290806328023277,
+   "point": 0.00899217149394604,
+   "p": 0.287
+  },
+  "gradient_boosting": {
+   "ci_low": -0.01063694532813897,
+   "ci_high": 0.04668810374199128,
+   "point": 0.01693716180442366,
+   "p": 0.235
+  }
+ },
+ "ablation": {
+  "without_chem::logistic": {
+   "auprc": 0.5797590897725869,
+   "auroc": 0.7010957935666312,
+   "brier": 0.21900117204019512,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.5441710611600796,
+    "ci_high": 0.7440137044941404
+   },
+   "auroc_ci": {
+    "ci_low": 0.6884960492835142,
+    "ci_high": 0.8055031775962009
+   },
+   "difference": {
+    "ci_low": -0.0298211575194266,
+    "ci_high": 0.1401042495885847,
+    "point": 0.05700711882751936,
+    "p": 0.187
+   }
+  },
+  "without_mol::logistic": {
+   "auprc": 0.6150669536974152,
+   "auroc": 0.7278543655001768,
+   "brier": 0.2571649637193893,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.5441710611600796,
+    "ci_high": 0.7440137044941404
+   },
+   "auroc_ci": {
+    "ci_low": 0.6884960492835142,
+    "ci_high": 0.8055031775962009
+   },
+   "difference": {
+    "ci_low": 0.004120861614866689,
+    "ci_high": 0.0455695505990924,
+    "point": 0.024693326866872162,
+    "p": 0.023
+   }
+  },
+  "without_cell::logistic": {
+   "auprc": 0.614541614590064,
+   "auroc": 0.7320607988688582,
+   "brier": 0.25216363516797186,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.5441710611600796,
+    "ci_high": 0.7440137044941404
+   },
+   "auroc_ci": {
+    "ci_low": 0.6884960492835142,
+    "ci_high": 0.8055031775962009
+   },
+   "difference": {
+    "ci_low": 0.005586954911615871,
+    "ci_high": 0.046376114652677436,
+    "point": 0.025323930211500794,
+    "p": 0.007
+   }
+  },
+  "without_chem::random_forest": {
+   "auprc": 0.6837989759530247,
+   "auroc": 0.767055496641923,
+   "brier": 0.18888959334826447,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.634744472897847,
+    "ci_high": 0.8228627762586198
+   },
+   "auroc_ci": {
+    "ci_low": 0.7478260869565218,
+    "ci_high": 0.8690538194444444
+   },
+   "difference": {
+    "ci_low": -0.00048246313147226605,
+    "ci_high": 0.08506322705304414,
+    "point": 0.040912601540313315,
+    "p": 0.056
+   }
+  },
+  "without_mol::random_forest": {
+   "auprc": 0.700615635813469,
+   "auroc": 0.789289501590668,
+   "brier": 0.19011610191863698,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.634744472897847,
+    "ci_high": 0.8228627762586198
+   },
+   "auroc_ci": {
+    "ci_low": 0.7478260869565218,
+    "ci_high": 0.8690538194444444
+   },
+   "difference": {
+    "ci_low": 0.004023149038403506,
+    "ci_high": 0.04924581793288085,
+    "point": 0.02577787172329441,
+    "p": 0.024
+   }
+  },
+  "without_cell::random_forest": {
+   "auprc": 0.7194511758847195,
+   "auroc": 0.7990102509720749,
+   "brier": 0.18617087592564824,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.634744472897847,
+    "ci_high": 0.8228627762586198
+   },
+   "auroc_ci": {
+    "ci_low": 0.7478260869565218,
+    "ci_high": 0.8690538194444444
+   },
+   "difference": {
+    "ci_low": -0.006693732098404848,
+    "ci_high": 0.028290806328023277,
+    "point": 0.00899217149394604,
+    "p": 0.287
+   }
+  },
+  "without_chem::gradient_boosting": {
+   "auprc": 0.630903266430375,
+   "auroc": 0.7495227995758218,
+   "brier": 0.21635922882323227,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.6243633548574682,
+    "ci_high": 0.812174936927832
+   },
+   "auroc_ci": {
+    "ci_low": 0.7464577576577107,
+    "ci_high": 0.8558709808709808
+   },
+   "difference": {
+    "ci_low": 0.019768395348310985,
+    "ci_high": 0.1474232144160298,
+    "point": 0.08315877737055646,
+    "p": 0.011
+   }
+  },
+  "without_mol::gradient_boosting": {
+   "auprc": 0.7037473179639191,
+   "auroc": 0.7839872746553552,
+   "brier": 0.21436193840820472,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.6243633548574682,
+    "ci_high": 0.812174936927832
+   },
+   "auroc_ci": {
+    "ci_low": 0.7464577576577107,
+    "ci_high": 0.8558709808709808
+   },
+   "difference": {
+    "ci_low": -0.011970144722250442,
+    "ci_high": 0.04537364429396551,
+    "point": 0.015572834630221128,
+    "p": 0.288
+   }
+  },
+  "without_cell::gradient_boosting": {
+   "auprc": 0.7029638620555901,
+   "auroc": 0.7829621774478615,
+   "brier": 0.21789558931975678,
+   "prevalence": 0.40233236151603496,
+   "auprc_ci": {
+    "ci_low": 0.6243633548574682,
+    "ci_high": 0.812174936927832
+   },
+   "auroc_ci": {
+    "ci_low": 0.7464577576577107,
+    "ci_high": 0.8558709808709808
+   },
+   "difference": {
+    "ci_low": -0.01063694532813897,
+    "ci_high": 0.04668810374199128,
+    "point": 0.01693716180442366,
+    "p": 0.235
+   }
+  }
+ }
+}

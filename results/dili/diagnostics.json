@@ -1,0 +1,144 @@
+{
+ "note": "post-hoc, exploratory; not part of the fixed protocol",
+ "molecular_only::logistic": {
+  "n_features": 17,
+  "auprc": 0.7682043412466566,
+  "auroc": 0.6774147635375557,
+  "brier": 0.22467448896995543,
+  "prevalence": 0.647766323024055,
+  "auprc_ci": {
+   "ci_low": 0.715544782046611,
+   "ci_high": 0.8342506594795409
+  },
+  "auroc_ci": {
+   "ci_low": 0.6224314926732345,
+   "ci_high": 0.7406319670725433
+  }
+ },
+ "molecular_only::random_forest": {
+  "n_features": 17,
+  "auprc": 0.7972367900377137,
+  "auroc": 0.6978973927670311,
+  "brier": 0.209998746282767,
+  "prevalence": 0.647766323024055,
+  "auprc_ci": {
+   "ci_low": 0.7446660459806259,
+   "ci_high": 0.8658377278253535
+  },
+  "auroc_ci": {
+   "ci_low": 0.6398997098839536,
+   "ci_high": 0.7684583532409619
+  }
+ },
+ "n_targets_only::logistic": {
+  "n_features": 5,
+  "auprc": 0.7422477073464175,
+  "auroc": 0.6277285372323218,
+  "brier": 0.24673944710951431,
+  "prevalence": 0.647766323024055,
+  "auprc_ci": {
+   "ci_low": 0.6764145651028679,
+   "ci_high": 0.8155724810530487
+  },
+  "auroc_ci": {
+   "ci_low": 0.5627483337605742,
+   "ci_high": 0.6981815493790655
+  }
+ },
+ "n_targets_only::random_forest": {
+  "n_features": 5,
+  "auprc": 0.7526692947776786,
+  "auroc": 0.6409652584589507,
+  "brier": 0.23521827105939053,
+  "prevalence": 0.647766323024055,
+  "auprc_ci": {
+   "ci_low": 0.6888218786631611,
+   "ci_high": 0.8349869261102905
+  },
+  "auroc_ci": {
+   "ci_low": 0.5797041178074721,
+   "ci_high": 0.7098705537301255
+  }
+ },
+ "has_targets_only::logistic": {
+  "n_features": 1,
+  "auprc": 0.6570067626693784,
+  "auroc": 0.5060749175131009,
+  "brier": 0.2503430618698147,
+  "prevalence": 0.647766323024055,
+  "auprc_ci": {
+   "ci_low": 0.6000644400337056,
+   "ci_high": 0.7233036081401134
+  },
+  "auroc_ci": {
+   "ci_low": 0.4503900031836995,
+   "ci_high": 0.5589441982043414
+  }
+ },
+ "has_targets_only::random_forest": {
+  "n_features": 1,
+  "auprc": 0.6410542821377049,
+  "auroc": 0.4695089603415928,
+  "brier": 0.2569377741471119,
+  "prevalence": 0.647766323024055,
+  "auprc_ci": {
+   "ci_low": 0.5725139575839402,
+   "ci_high": 0.7218504337220676
+  },
+  "auroc_ci": {
+   "ci_low": 0.41727105545912885,
+   "ci_high": 0.5347293317163062
+  }
+ },
+ "targets_only_subset::cellular::random_forest": {
+  "n_drugs": 412,
+  "auprc": 0.8295272033180202,
+  "auroc": 0.7672374078624078,
+  "brier": 0.18874909515701446,
+  "prevalence": 0.6407766990291263,
+  "auprc_ci": {
+   "ci_low": 0.7732745998499289,
+   "ci_high": 0.8938606575144552
+  },
+  "auroc_ci": {
+   "ci_low": 0.6980073529411766,
+   "ci_high": 0.8365772488906817
+  }
+ },
+ "targets_only_subset::chemistry_molecular::random_forest": {
+  "n_drugs": 412,
+  "auprc": 0.8282254319957075,
+  "auroc": 0.7589066339066338,
+  "brier": 0.1901473248048798,
+  "prevalence": 0.6407766990291263,
+  "auprc_ci": {
+   "ci_low": 0.7591817409477677,
+   "ci_high": 0.9046387913215935
+  },
+  "auroc_ci": {
+   "ci_low": 0.6916548547129695,
+   "ci_high": 0.8361947649873347
+  }
+ },
+ "targets_only_subset::integrated::random_forest": {
+  "n_drugs": 412,
+  "auprc": 0.8358740180696822,
+  "auroc": 0.7672502047502048,
+  "brier": 0.1851733158331248,
+  "prevalence": 0.6407766990291263,
+  "auprc_ci": {
+   "ci_low": 0.7670312072870089,
+   "ci_high": 0.9113568537486315
+  },
+  "auroc_ci": {
+   "ci_low": 0.6967591169054794,
+   "ci_high": 0.8460713327969965
+  }
+ },
+ "targets_only_subset::cellular_contribution": {
+  "ci_low": -0.005731193979292892,
+  "ci_high": 0.021108404592447116,
+  "point": 0.007392863232940827,
+  "p": 0.284
+ }
+}

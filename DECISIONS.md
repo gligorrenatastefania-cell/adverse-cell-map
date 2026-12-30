@@ -219,3 +219,81 @@ Open Targets Platform **26.12**, STRING **v12.0**, HPA consensus tissue RNA and
 single-cell RNA, HPA main table, Reactome current release
 (`UniProt2Reactome_All_Levels`), FDA **DILIrank version 2**. URL, bytes,
 SHA-256 and retrieval time for each are in `atlas/SOURCES.json`.
+
+---
+
+## Phase 3 — the DILI prediction pilot — 2026-12-30
+
+**2026-12-30 — the protocol was written and committed before the first model
+was fitted** (`dili/PROTOCOL_PHASE3.md`, commit `8fe919a`). The question, the
+labels, the five feature blocks, the splitting rule, the algorithms, the
+metrics and what would count as a negative result were all fixed with no
+performance number in existence. Nothing in it was changed afterwards.
+
+**2026-12-30 — ChEMBL is the structure source, because PubChem is still
+down.** Its gateway answers 504 for batches of 20 or more ids, so structures
+are fetched ten at a time; 1,085 of 1,217 drugs (89.2 %) have a canonical
+SMILES and RDKit parsed every one of them.
+
+**2026-12-30 — the five liver cell types are built from two independent
+sources, in separate columns**: CELLxGENE (mean expression, fraction of cells
+expressing, within-liver rank) and HPA single-cell (nCPM). Keeping them apart
+means a disagreement between atlases stays visible instead of being averaged
+away.
+
+**2026-12-30 — the protocol's grouping contingency fired, and the
+pre-specified fallback was used.** Connected components of "shares a generic
+scaffold or a target set" put 46.2 % of the drugs in one component, over the
+15 % limit the protocol set in advance, because chaining through shared target
+sets merges unrelated families. The fallback written into the protocol —
+grouping by generic Bemis-Murcko scaffold alone, largest group 9.5 % — is what
+the models use. Both are kept in the table (`group`, `component`). This was
+decided before any model ran.
+
+**2026-12-30 — the drugs with no target are examined, not dropped.** 366 of
+them: 126 with no ChEMBL mechanism record, 102 with a target in another
+organism, 91 with a target that did not map to a gene, 43 with a mechanism that
+has no protein target, 4 with a protein family. An antibacterial has no human
+cellular route; that is biology, and it is never counted as a cellular model's
+failure.
+
+**2026-12-30 — the post-hoc diagnostics are labelled exploratory**
+(`dili/diagnostics.py`), because they were added after the pre-specified
+results were seen. They answer one question those results raised: how many
+targets a drug has is itself predictive (AUROC 0.64), which is a measure of how
+studied a molecule is rather than of its biology, and any future claim about
+cellular information has to be made against that.
+
+### Results, including the negative one
+
+**2026-12-30 — the headline result is negative and is reported as the
+headline.** Adding the cellular block to chemistry plus pharmacology changes
+AUPRC by +0.0008 [−0.008, +0.009], p = 0.84 (random forest); +0.0002, p = 0.94
+(logistic); +0.0069, p = 0.34 (gradient boosting). The cellular block alone
+reaches 0.792 against a 0.648 baseline, so it carries signal — it carries
+almost the same signal chemistry and pharmacology already carry.
+
+**2026-12-30 — one of six comparisons excludes zero and is reported as a hint,
+not a finding.** On the stricter label, logistic regression gives +0.025
+[+0.006, +0.046], p = 0.007. With two labels and three algorithms that is about
+what chance produces, and it is written down as such rather than promoted.
+
+**2026-12-30 — the FAERS model is kept separate and its gain is not called
+prediction.** It reaches 0.876, but DILIrank labels come from drug labels,
+which are written partly in response to the same reports, so the gain is at
+least partly circular.
+
+**2026-12-30 — the ProTox comparison states an unquantified overlap.**
+ProTox-II's hepatotoxicity model (carried into ProTox 3.0) was trained on
+DILIrank and NIH LiverTox; its reported AUROC of 0.86 cross-validated and 0.91
+external cannot be compared with our 0.752 without knowing the overlap, and the
+publication gives the compound list only in a supplementary table. Reported as
+unquantified, with no claim in either direction.
+
+### Audit files refreshed, as asked
+
+`results/old_vs_new.json` (recomputed on the corrected signals),
+`results/drug_organ_signals_suspect.csv` (24,506 pairs with the evaluated /
+screening-positive distinction), and both README figures, which now show the
+grouped-bootstrap intervals of v2.3 instead of the old p-values
+(`foundation/make_figures_v23.py`).

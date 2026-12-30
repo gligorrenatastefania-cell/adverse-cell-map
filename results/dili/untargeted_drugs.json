@@ -1,0 +1,18 @@
+{
+ "pilot_drugs": 1217,
+ "without_a_target": 366,
+ "reasons": {
+  "no mechanism record in ChEMBL": 126,
+  "a mechanism with no protein target": 43,
+  "the target did not map to a gene": 91,
+  "the target is not human": 102,
+  "the target is a family, not one gene": 4
+ },
+ "dilirank_concern": {
+  "none": 125,
+  "less": 107,
+  "most": 52,
+  "ambiguous": 82
+ },
+ "note": "a drug with no human protein target has no cellular features; these are reported apart and never counted as a cellular model's failure"
+}

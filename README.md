@@ -126,6 +126,31 @@ outcomes have not been read. **No model is trained in this version.**
 Report: `atlas/REPORT_PHASE2.md`, which also documents the seven corrections
 made to the Phase 1 results in v2.3.
 
+## Phase 3: the DILI prediction pilot (`dili/`)
+
+**The answer to the question this phase asked is no.** Cellular information, as
+represented here, adds nothing measurable to a model that already knows the
+drug's chemistry and its target pharmacology: +0.0008 AUPRC
+[−0.008, +0.009], p = 0.84 for the random forest, and the same for the other
+two algorithms. Removing the cellular block from the integrated model costs
+nothing; removing chemistry costs the most.
+
+The models themselves work — grouped 5-fold cross-validation over 582 drugs,
+AUPRC 0.834 against a 0.648 baseline, AUROC 0.752 — and the cellular block on
+its own reaches 0.792, above chemistry alone. It carries signal; it carries
+*the same* signal. Those are different claims and the report keeps them apart.
+
+![what each feature block buys](results/dili/feature_blocks.png)
+
+The protocol (`dili/PROTOCOL_PHASE3.md`) was committed before the first model
+was fitted, the held-out quarter was never opened, the 354 ambiguous DILIrank
+drugs were excluded rather than counted as negatives, and the comparison with
+ProTox states what matters about it: ProTox's hepatotoxicity model was trained
+on DILIrank, so scoring it on DILIrank is not independent validation.
+
+Full results, including the sensitivity analysis and the post-hoc diagnostics:
+`dili/REPORT_PHASE3.md`.
+
 ## What the pipeline does
 
 | step | source | what comes out |

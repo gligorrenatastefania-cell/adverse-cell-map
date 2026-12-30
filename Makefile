@@ -5,7 +5,7 @@ PQ     ?= data/faers_parquet
 # every quarter from 2014 to the latest published
 QUARTERS ?= $(shell python3 -c "print(' '.join(f'{y}Q{q}' for y in range(2014,2026) for q in range(1,5)))") 2026Q1
 
-all: v2 foundation atlas
+all: v2 foundation atlas dili
 
 # ---- v2: the expression side of the project (unchanged) -------------------
 v2: table expression faers labels benchmark confounding further figures
@@ -91,10 +91,42 @@ atlas-hepatic:
 	ATLAS_RAW=$(ATLAS_RAW) ADVCELL_CACHE=$(CACHE) ATLAS_OUT=$(ATLAS_OUT) \
 	  FAERS_OUT=$(PQ) python3 atlas/hepatic_pilot.py
 
+# ---------------------------------------------------------------- Phase 3
+# The DILI pilot. Trains and evaluates by grouped cross-validation; the
+# held-out part of the table is never read by these targets.
+dili: dili-structures dili-chemistry dili-cells dili-untargeted dili-dataset \
+      dili-evaluate dili-figure
+
+dili-structures:
+	ADVCELL_CACHE=$(CACHE) python3 dili/fetch_structures.py
+
+dili-chemistry:
+	ADVCELL_CACHE=$(CACHE) python3 dili/chemistry.py
+
+dili-cells:
+	ATLAS_RAW=$(ATLAS_RAW) ADVCELL_CACHE=$(CACHE) python3 dili/liver_cells.py
+
+dili-untargeted:
+	ADVCELL_CACHE=$(CACHE) python3 dili/untargeted_drugs.py
+
+dili-dataset:
+	ADVCELL_CACHE=$(CACHE) ATLAS_OUT=$(ATLAS_OUT) python3 dili/dataset.py
+
+dili-evaluate:
+	python3 dili/evaluate.py label
+	python3 dili/evaluate.py label_strict
+	python3 dili/diagnostics.py
+
+dili-figure:
+	python3 dili/make_figure.py
+	python3 foundation/make_figures_v23.py
+
 test:
 	python3 -m pytest tests -q
 
 .PHONY: all v2 table expression faers labels benchmark confounding further figures \
         foundation chembl quarters faers-build normalise signals mapping statistics \
         strata audit compare test \
-        atlas atlas-fetch atlas-prepare atlas-build atlas-hepatic
+        atlas atlas-fetch atlas-prepare atlas-build atlas-hepatic \
+        dili dili-structures dili-chemistry dili-cells dili-untargeted \
+        dili-dataset dili-evaluate dili-figure

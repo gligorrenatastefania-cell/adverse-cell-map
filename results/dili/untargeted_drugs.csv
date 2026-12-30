@@ -1,0 +1,367 @@
+chembl_id,compound,dilirank_concern,reason,detail,mechanism_records
+CHEMBL100116,PENTAZOCINE LACTATE,none,no mechanism record in ChEMBL,,0
+CHEMBL1006,AMIFOSTINE,none,a mechanism with no protein target,Reactive metabolite scavenging agent,1
+CHEMBL1024,IFOSFAMIDE,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL104,CLOTRIMAZOLE,less,the target is not human,CHEMBL1780 Lanosterol 14-alpha demethylase (Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)),1
+CHEMBL1043,DAPSONE,less,the target is not human,CHEMBL2362993 Dihydropteroate synthase (Mycobacterium leprae (strain TN)),1
+CHEMBL105,MITOMYCIN,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL1057,FLUORESCEIN SODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL1059,PREGABALIN,less,the target did not map to a gene,CHEMBL2363032 Voltage-gated calcium channel (Homo sapiens),1
+CHEMBL106,FLUCONAZOLE,most,the target is not human,CHEMBL1780 Lanosterol 14-alpha demethylase (Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)),1
+CHEMBL1079604,METAXALONE,less,a mechanism with no protein target,Unknown,1
+CHEMBL1082,AMOXICILLIN,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL1086440,TRICLABENDAZOLE,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL1098319,MESNA,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1098659,STERILE WATER,none,no mechanism record in ChEMBL,,0
+CHEMBL110,BENZNIDAZOLE,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL110458,MIGALASTAT HYDROCHLORIDE,none,the target did not map to a gene,CHEMBL2524 Alpha-galactosidase A (Homo sapiens),1
+CHEMBL11359,CISPLATIN,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL1136,TELITHROMYCIN,most,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL114,SAQUINAVIR MESYLATE,less,the target is not human,CHEMBL243 Human immunodeficiency virus type 1 protease (Human immunodeficiency virus 1),1
+CHEMBL1149,LEVOCARNITINE,none,no mechanism record in ChEMBL,,0
+CHEMBL115,INDINAVIR SULFATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL116,AMPRENAVIR,ambiguous,the target is not human,CHEMBL243 Human immunodeficiency virus type 1 protease (Human immunodeficiency virus 1),1
+CHEMBL1163,ATAZANAVIR SULFATE,less,no mechanism record in ChEMBL,,0
+CHEMBL1165268,IODIPAMIDE SODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL1169,AMINOSALICYLIC ACID,most,the target is not human,CHEMBL6065 Dihydrofolate reductase (Mycobacterium tuberculosis),1
+CHEMBL1177,PEMOLINE,most,a mechanism with no protein target,Unknown,1
+CHEMBL1183349,ISAVUCONAZONIUM SULFATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1191,SULFAMETHIZOLE,less,the target is not human,CHEMBL2364668 Dihydropteroate synthase (Bacteria),1
+CHEMBL1200346,GADODIAMIDE,ambiguous,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL1200375,EDETATE CALCIUM DISODIUM,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1200431,GADOPENTETATE DIMEGLUMINE,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL1200553,CUPRIC CHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL1200558,BACITRACIN,none,the target is not human,CHEMBL2364036 C55-isoprenyl pyrophosphate (Bacteria),1
+CHEMBL1200571,GADOBENATE DIMEGLUMINE,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL1200593,GADOTERIDOL,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL1200614,IOVERSOL,none,no mechanism record in ChEMBL,,0
+CHEMBL1200714,CHLORMEZANONE,most,a mechanism with no protein target,Unknown,1
+CHEMBL1200800,CALCIUM ACETATE,none,the target did not map to a gene,CHEMBL2364184 Phosphate (Homo sapiens),1
+CHEMBL1200939,AMMONIUM CHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL1200979,DEXPANTHENOL,none,no mechanism record in ChEMBL,,0
+CHEMBL1201016,CEFPODOXIME PROXETIL,ambiguous,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL1201112,NELARABINE,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL1201134,LUBIPROSTONE,none,the target did not map to a gene,CHEMBL1628478 Chloride channel protein 2 (Homo sapiens),1
+CHEMBL1201197,ALATROFLOXACIN MESYLATE,most,no mechanism record in ChEMBL,,0
+CHEMBL1201202,FONDAPARINUX SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL1201220,DIATRIZOATE SODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL1201270,METHENAMINE HIPPURATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1201304,INDOCYANINE GREEN,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL1201314,VALGANCICLOVIR HYDROCHLORIDE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1201414,TINZAPARIN SODIUM,ambiguous,the target did not map to a gene,CHEMBL1950 Antithrombin-III (Homo sapiens),1
+CHEMBL1201460,DALTEPARIN SODIUM,less,the target did not map to a gene,CHEMBL1950 Antithrombin-III (Homo sapiens),1
+CHEMBL1201474,COLESTIPOL HYDROCHLORIDE,less,the target did not map to a gene,CHEMBL2364175 Bile acids (Homo sapiens),1
+CHEMBL1201476,ENOXAPARIN SODIUM,less,the target did not map to a gene,CHEMBL1950 Antithrombin-III (Homo sapiens),1
+CHEMBL1201479,POLYETHYLENE GLYCOL 3350,none,a mechanism with no protein target,Osmotic laxative,1
+CHEMBL1201481,PORFIMER SODIUM,none,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL1201484,SODIUM POLYSTYRENE SULFONATE,none,the target did not map to a gene,CHEMBL3545434 Potassium (organism unknown),1
+CHEMBL1201492,SEVELAMER HYDROCHLORIDE,none,the target did not map to a gene,CHEMBL2364184 Phosphate (Homo sapiens),1
+CHEMBL1201506,GEMTUZUMAB OZOGAMICIN,most,the target did not map to a gene,CHEMBL1842 Myeloid cell surface antigen CD33 (Homo sapiens),2
+CHEMBL1201507,GLATIRAMER ACETATE,less,a mechanism with no protein target,Unknown,1
+CHEMBL1201514,PEGADEMASE BOVINE,none,the target did not map to a gene,CHEMBL2364177 2'-deoxyadenosine (Homo sapiens),2
+CHEMBL1201516,PENTOSAN POLYSULFATE SODIUM,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL1201572,ETANERCEPT,less,the target did not map to a gene,CHEMBL1825 Tumor necrosis factor (Homo sapiens),1
+CHEMBL1201580,ADALIMUMAB,less,the target did not map to a gene,CHEMBL1825 Tumor necrosis factor (Homo sapiens),1
+CHEMBL1201581,INFLIXIMAB,most,the target did not map to a gene,CHEMBL1825 Tumor necrosis factor (Homo sapiens),1
+CHEMBL1201586,PALIVIZUMAB,none,the target is not human,CHEMBL2364165 Fusion glycoprotein F0 (human respiratory syncytial virus),1
+CHEMBL1201593,ALTEPLASE,none,the target did not map to a gene,CHEMBL1873 Tissue-type plasminogen activator (Homo sapiens),1
+CHEMBL1201594,RASBURICASE,none,the target did not map to a gene,CHEMBL2364183 Uric acid (Homo sapiens),1
+CHEMBL1201595,LARONIDASE,ambiguous,the target did not map to a gene,CHEMBL2364677 Heparan sulfate (Homo sapiens),2
+CHEMBL1201625,CHOLESTYRAMINE,ambiguous,the target did not map to a gene,CHEMBL2364175 Bile acids (Homo sapiens),1
+CHEMBL1201632,IMIGLUCERASE,none,the target did not map to a gene,CHEMBL2364176 Glucocerebroside (Homo sapiens),1
+CHEMBL1201636,HYALURONIDASE,none,the target did not map to a gene,CHEMBL4495554 Hyaluronic acid (Homo sapiens),1
+CHEMBL1201651,PROTAMINE SULFATE,none,the target did not map to a gene,CHEMBL2364712 Heparin (Homo sapiens),1
+CHEMBL1201657,HEPARIN SODIUM,less,the target did not map to a gene,CHEMBL1950 Antithrombin-III (Homo sapiens),1
+CHEMBL1201718,HYALURONIDASE RECOMBINANT HUMAN,none,the target did not map to a gene,CHEMBL4495554 Hyaluronic acid (Homo sapiens),1
+CHEMBL1201774,SAPROPTERIN DIHYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL1201794,RIBOFLAVIN 5'-PHOSPHATE,none,no mechanism record in ChEMBL,,0
+CHEMBL1201822,GALSULFASE,none,the target did not map to a gene,CHEMBL2364179 Dermatan sulfate (Homo sapiens),1
+CHEMBL1201824,ALGLUCOSIDASE ALFA,none,the target did not map to a gene,CHEMBL2364180 Starch (Homo sapiens),1
+CHEMBL1201826,IDURSULFASE,none,the target did not map to a gene,CHEMBL2364677 Heparan sulfate (Homo sapiens),1
+CHEMBL1201831,CERTOLIZUMAB PEGOL,less,the target did not map to a gene,CHEMBL1825 Tumor necrosis factor (Homo sapiens),1
+CHEMBL1201833,GOLIMUMAB,ambiguous,the target did not map to a gene,CHEMBL1825 Tumor necrosis factor (Homo sapiens),1
+CHEMBL1201836,OFATUMUMAB,none,the target did not map to a gene,CHEMBL2058 B-lymphocyte antigen CD20 (Homo sapiens),1
+CHEMBL1201867,FERUMOXYTOL,none,a mechanism with no protein target,Unknown,1
+CHEMBL1208642,SODIUM THIOSULFATE,none,no mechanism record in ChEMBL,,0
+CHEMBL1220,TINIDAZOLE,less,the target is not human,CHEMBL2366045 DNA (Trichomonas),2
+CHEMBL1222250,DEXTROSE,none,no mechanism record in ChEMBL,,0
+CHEMBL1229,OSELTAMIVIR PHOSPHATE,less,no mechanism record in ChEMBL,,0
+CHEMBL1229211,DOLUTEGRAVIR SODIUM,most,no mechanism record in ChEMBL,,0
+CHEMBL1231574,LEVOMEFOLATE CALCIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL1233,CARISOPRODOL,none,a mechanism with no protein target,Unknown,1
+CHEMBL1241951,LETERMOVIR,less,the target is not human,CHEMBL3991482 DNA terminase (Human cytomegalovirus (strain AD169) (HHV-5) (Human herpesvirus 5)),1
+CHEMBL125,MILTEFOSINE,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL1255800,FIDAXOMICIN,ambiguous,the target is not human,CHEMBL2363852 DNA-directed RNA polymerase (Clostridium difficile),1
+CHEMBL1256391,PIRFENIDONE,most,a mechanism with no protein target,Unknown,1
+CHEMBL1257073,TECOVIRIMAT,none,the target is not human,CHEMBL5308522 Envelope phospholipase OPG057 (Variola virus),1
+CHEMBL1259059,SOFOSBUVIR,none,the target is not human,CHEMBL4296320 RNA-directed RNA polymerase (Hepacivirus hominis),1
+CHEMBL126,LINEZOLID,less,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL127,MEROPENEM,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL129,ZIDOVUDINE,most,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL130,CHLORAMPHENICOL,none,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL1311,ISOSORBIDE MONONITRATE,ambiguous,the target did not map to a gene,CHEMBL2111348 Soluble guanylate cyclase (Homo sapiens),1
+CHEMBL1314,TIOPRONIN,ambiguous,a mechanism with no protein target,Reducing agent,1
+CHEMBL1321,PROCARBAZINE HYDROCHLORIDE,less,no mechanism record in ChEMBL,,0
+CHEMBL1323,DARUNAVIR,most,the target is not human,CHEMBL243 Human immunodeficiency virus type 1 protease (Human immunodeficiency virus 1),1
+CHEMBL1349,VALACICLOVIR,less,no mechanism record in ChEMBL,,0
+CHEMBL1351,CARBOPLATIN,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL1353,SODIUM BICARBONATE,none,no mechanism record in ChEMBL,,0
+CHEMBL1357,SODIUM LACTATE,none,no mechanism record in ChEMBL,,0
+CHEMBL1359,ERTAPENEM SODIUM,ambiguous,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),3
+CHEMBL1364,PYRIDOXINE HYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL1366,AURANOFIN,less,a mechanism with no protein target,Unknown,1
+CHEMBL137,METRONIDAZOLE,less,the target is not human,CHEMBL2364041 DNA (Bacteria),1
+CHEMBL1371,CHLORZOXAZONE,most,the target did not map to a gene,CHEMBL4305 Intermediate conductance calcium-activated potassium channel protein 4 (Homo sapiens),1
+CHEMBL1374379,BENZONATATE,less,the target did not map to a gene,CHEMBL2364682 Slowly adapting pulmonary stretch receptor (Homo sapiens),1
+CHEMBL1380,ABACAVIR SULFATE,most,no mechanism record in ChEMBL,,0
+CHEMBL1384,KANAMYCIN,none,no mechanism record in ChEMBL,,0
+CHEMBL139367,PERAMIVIR,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1397,POSACONAZOLE,most,the target is not human,CHEMBL1780 Lanosterol 14-alpha demethylase (Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)),1
+CHEMBL1401,NITAZOXANIDE,none,the target is not human,CHEMBL2364026 Pyruvate dehydrogenase [NADP(+)] (Cryptosporidium parvum),2
+CHEMBL141,LAMIVUDINE,less,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),5
+CHEMBL1430,PENICILLAMINE,less,the target did not map to a gene,CHEMBL2363057 Copper (organism unknown),1
+CHEMBL1434,MINOCYCLINE HYDROCHLORIDE,most,no mechanism record in ChEMBL,,0
+CHEMBL1435,CEFAZOLIN SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL1436,CEFUROXIME SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL1440,TETRACYCLINE PHOSPHATE COMPLEX,less,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL1441,ETHIONAMIDE,less,the target is not human,CHEMBL1849 Enoyl-[acyl-carrier-protein] reductase [NADH] (Mycobacterium tuberculosis),1
+CHEMBL1443,NAFCILLIN SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL1447,LINCOMYCIN HYDROCHLORIDE,ambiguous,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL1450,ATOVAQUONE,ambiguous,the target is not human,CHEMBL1777 Cytochrome b (Plasmodium falciparum),1
+CHEMBL1460,DIDANOSINE,most,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL1463,FLUCYTOSINE,ambiguous,the target is not human,CHEMBL4665 Thymidylate synthase (Cryptococcus neoformans var. neoformans B-3501A),2
+CHEMBL1469,SODIUM PHENYLBUTYRATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1483,ALBENDAZOLE,most,the target is not human,CHEMBL2364704 Tubulin (Taeniidae),2
+CHEMBL1517,OXYTETRACYCLINE,ambiguous,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL152,CIDOFOVIR,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1528,SODIUM FLUORIDE F-18,none,no mechanism record in ChEMBL,,0
+CHEMBL1538,TENOFOVIR DISOPROXIL FUMARATE,less,no mechanism record in ChEMBL,,0
+CHEMBL1541,CEFIXIME,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL1547,THIAMINE HYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL1550,PHYTONADIONE,none,no mechanism record in ChEMBL,,0
+CHEMBL1554,DACTINOMYCIN,most,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL157101,KETOCONAZOLE,most,the target is not human,CHEMBL1780 Lanosterol 14-alpha demethylase (Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)),1
+CHEMBL1574,PHENTERMINE RESIN COMPLEX,less,the target did not map to a gene,CHEMBL222 Sodium-dependent noradrenaline transporter (Homo sapiens),1
+CHEMBL158,AZTREONAM,ambiguous,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL1590,PSEUDOEPHEDRINE HYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL1591,DEMECLOCYCLINE HYDROCHLORIDE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL160,CYCLOSPORINE,most,the target did not map to a gene,CHEMBL1949 Peptidyl-prolyl cis-trans isomerase A (Homo sapiens),1
+CHEMBL161,CEFTRIAXONE SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL1617,RIFAXIMIN,ambiguous,the target is not human,CHEMBL2364672 Bacterial DNA-directed RNA polymerase (Bacteria),1
+CHEMBL1619,CLADRIBINE,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL1622,FOLIC ACID,none,no mechanism record in ChEMBL,,0
+CHEMBL1628502,GABAPENTIN ENACARBIL,none,the target did not map to a gene,CHEMBL2363032 Voltage-gated calcium channel (Homo sapiens),1
+CHEMBL1630575,CASPOFUNGIN ACETATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1644,CEFADROXIL HEMIHYDRATE,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL1655,TOREMIFENE CITRATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1660,RIFAPENTINE,ambiguous,the target is not human,CHEMBL2364672 Bacterial DNA-directed RNA polymerase (Bacteria),1
+CHEMBL1661,LACTITOL,none,a mechanism with no protein target,Osmotic agent,1
+CHEMBL1663,PERFLUTREN,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL1664,FOSAMPRENAVIR CALCIUM,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1675,VITAMIN A PALMITATE,less,no mechanism record in ChEMBL,,0
+CHEMBL1679,LEUCOVORIN CALCIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL1682,SORBITOL,none,no mechanism record in ChEMBL,,0
+CHEMBL1688530,ORITAVANCIN DIPHOSPHATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL1689772,OMADACYCLINE TOSYLATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL170,QUININE SULFATE,less,no mechanism record in ChEMBL,,0
+CHEMBL1727,CEPHALEXIN,less,no mechanism record in ChEMBL,,0
+CHEMBL1730,CEFOTAXIME SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL174,AMPICILLIN SODIUM,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL1741,CLARITHROMYCIN,most,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL1753,CLINDAMYCIN HYDROCHLORIDE,less,no mechanism record in ChEMBL,,0
+CHEMBL1756,ESTRAMUSTINE PHOSPHATE SODIUM,most,no mechanism record in ChEMBL,,0
+CHEMBL175691,RILPIVIRINE HYDROCHLORIDE,less,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL1757,FOSFOMYCIN TROMETHAMINE,less,no mechanism record in ChEMBL,,0
+CHEMBL177,AMIKACIN SULFATE,none,no mechanism record in ChEMBL,,0
+CHEMBL181,DIAZOXIDE,ambiguous,the target did not map to a gene,CHEMBL1886 ATP-sensitive inward rectifier potassium channel 11 (Homo sapiens),2
+CHEMBL182,GANCICLOVIR SODIUM,ambiguous,the target is not human,CHEMBL1872 DNA polymerase catalytic subunit (Herpes simplex virus (type 1 / strain 17)),1
+CHEMBL184,ACYCLOVIR,less,the target is not human,CHEMBL1872 DNA polymerase catalytic subunit (Herpes simplex virus (type 1 / strain 17)),1
+CHEMBL186,CEFEPIME HYDROCHLORIDE,less,no mechanism record in ChEMBL,,0
+CHEMBL1908841,LEVOLEUCOVORIN,none,a mechanism with no protein target,Unknown,1
+CHEMBL1951095,ERAVACYCLINE DIHYDROCHLORIDE,ambiguous,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL1977579,STREPTOZOCIN,ambiguous,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL1983350,STIRIPENTOL,none,a mechanism with no protein target,Unknown,1
+CHEMBL2010601,IVACAFTOR,less,the target did not map to a gene,CHEMBL4051 Cystic fibrosis transmembrane conductance regulator (Homo sapiens),1
+CHEMBL2028019,CARIPRAZINE HYDROCHLORIDE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL205596,CHOLIC ACID,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL2096647,LANTHANUM CARBONATE,none,the target did not map to a gene,CHEMBL2364184 Phosphate (Homo sapiens),1
+CHEMBL2097081,SODIUM NITROPRUSSIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL2103737,HYDROXOCOBALAMIN,ambiguous,the target did not map to a gene,CHEMBL4632347 Cyanide (organism unknown),1
+CHEMBL2103837,TAFAMIDIS MEGLUMINE,none,the target did not map to a gene,CHEMBL3194 Transthyretin (Homo sapiens),1
+CHEMBL2105395,OSPEMIFENE,none,"the target is a family, not one gene",CHEMBL2093866 Estrogen receptor (Homo sapiens),1
+CHEMBL2105669,TEDIZOLID PHOSPHATE,ambiguous,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL2108074,PANCRELIPASE,none,the target did not map to a gene,CHEMBL2364711 Fatty acids (Homo sapiens),3
+CHEMBL2108278,ETEPLIRSEN,none,the target did not map to a gene,CHEMBL3826826 Dystrophin pre-mRNA (Homo sapiens),1
+CHEMBL2108546,PEGASPARGASE,less,the target did not map to a gene,CHEMBL2364706 Asparagine (Homo sapiens),1
+CHEMBL2108791,TENECTEPLASE,none,the target did not map to a gene,CHEMBL1873 Tissue-type plasminogen activator (Homo sapiens),1
+CHEMBL2108888,AGALSIDASE BETA,none,the target did not map to a gene,CHEMBL2366040 Globotriosylceramide (Homo sapiens),1
+CHEMBL2108989,ASPARAGINASE,most,the target did not map to a gene,CHEMBL2364706 Asparagine (Homo sapiens),1
+CHEMBL2110563,CYANOCOBALAMIN,none,a mechanism with no protein target,Supplement,1
+CHEMBL2111101,PIMAVANSERIN TARTRATE,none,no mechanism record in ChEMBL,,0
+CHEMBL2111107,SUGAMMADEX SODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL2111187,RADIUM RA-223 DICHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL22,TRIMETHOPRIM,less,the target is not human,CHEMBL2364669 Dihydrofolate reductase (Bacteria),1
+CHEMBL2218860,GADOBUTROL,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL2219415,GADOTERATE MEGLUMINE,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL2220427,ERYTHROMYCIN ESTOLATE,most,no mechanism record in ChEMBL,,0
+CHEMBL2221250,CAPREOMYCIN SULFATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL2221312,GADOXETATE DISODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL222559,TIPRANAVIR,most,the target is not human,CHEMBL243 Human immunodeficiency virus type 1 protease (Human immunodeficiency virus 1),1
+CHEMBL223228,EFAVIRENZ,most,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL227875,PRETOMANID,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL231068,FLIBANSERIN,none,a mechanism with no protein target,Unknown,1
+CHEMBL2355051,CLOMIPHENE CITRATE,less,no mechanism record in ChEMBL,,0
+CHEMBL2364608,DORAVIRINE,ambiguous,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL2364632,SARECYCLINE HYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL2403238,CABOTEGRAVIR SODIUM,ambiguous,the target is not human,CHEMBL3471 Human immunodeficiency virus type 1 integrase (Human immunodeficiency virus 1),1
+CHEMBL254316,RALTEGRAVIR POTASSIUM,most,no mechanism record in ChEMBL,,0
+CHEMBL260538,ULIPRISTAL ACETATE,less,the target did not map to a gene,CHEMBL208 Progesterone receptor (Homo sapiens),1
+CHEMBL262777,VANCOMYCIN HYDROCHLORIDE,less,the target is not human,CHEMBL3041361 Peptidoglycan (Bacteria),1
+CHEMBL264241,ANIDULAFUNGIN,most,the target is not human,"CHEMBL2364673 1,3-beta-glucan synthase (Candida)",1
+CHEMBL267345,AMPHOTERICIN B,less,the target is not human,CHEMBL2364028 Ergosterol (Candida albicans),1
+CHEMBL276568,CEFPROZIL,less,no mechanism record in ChEMBL,,0
+CHEMBL276832,HYDRALAZINE HYDROCHLORIDE,less,no mechanism record in ChEMBL,,0
+CHEMBL29,PENICILLIN G BENZATHINE,less,no mechanism record in ChEMBL,,0
+CHEMBL290916,EDARAVONE,none,a mechanism with no protein target,Unknown,1
+CHEMBL296306,LACTULOSE,none,a mechanism with no protein target,Colonic bacteria substrate,1
+CHEMBL308954,ETRAVIRINE,most,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL3184512,CLINDAMYCIN PHOSPHATE,less,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL32,MOXIFLOXACIN HYDROCHLORIDE,less,no mechanism record in ChEMBL,,0
+CHEMBL33,LEVOFLOXACIN,most,no mechanism record in ChEMBL,,0
+CHEMBL3301572,NUSINERSEN SODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL3301592,SODIUM ZIRCONIUM CYCLOSILICATE,none,the target did not map to a gene,CHEMBL3545434 Potassium (organism unknown),1
+CHEMBL3301594,FOSTEMSAVIR TROMETHAMINE,ambiguous,the target is not human,CHEMBL3520 Envelope glycoprotein gp160 (Human immunodeficiency virus type 1 group M subtype B (isolate HXB2)(HIV-1)),1
+CHEMBL3301669,DALBAVANCIN HYDROCHLORIDE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL3578202,GALLIUM GA-68 GOZETOTIDE,none,a mechanism with no protein target,Diagnostic agent,1
+CHEMBL36,PYRIMETHAMINE,less,the target is not human,CHEMBL1939 Bifunctional dihydrofolate reductase-thymidylate synthase (Plasmodium falciparum K1),1
+CHEMBL361497,ARTESUNATE,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL370143,PAROMOMYCIN SULFATE,none,no mechanism record in ChEMBL,,0
+CHEMBL3707226,DEFIBROTIDE SODIUM,none,the target did not map to a gene,CHEMBL1801 Plasminogen (Homo sapiens),1
+CHEMBL3707247,OZANIMOD HYDROCHLORIDE,ambiguous,the target did not map to a gene,CHEMBL2274 Sphingosine 1-phosphate receptor 5 (Homo sapiens),1
+CHEMBL372795,STREPTOMYCIN SULFATE,none,no mechanism record in ChEMBL,,0
+CHEMBL374478,RIFAMPIN,most,the target is not human,CHEMBL2364672 Bacterial DNA-directed RNA polymerase (Bacteria),1
+CHEMBL374731,TELBIVUDINE,ambiguous,the target is not human,CHEMBL2362994 DNA polymerase/reverse transcriptase (Hepatitis B virus),1
+CHEMBL376140,TIGECYCLINE,most,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL376488,BEDAQUILINE FUMARATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL387675,DAPTOMYCIN,less,the target is not human,CHEMBL2364031 Cell membrane (Bacteria),1
+CHEMBL3989727,VITAMIN E,none,no mechanism record in ChEMBL,,0
+CHEMBL3989751,NEOMYCIN SULFATE,none,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL3989974,CEFIDEROCOL SULFATE TOSYLATE,ambiguous,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL4,OFLOXACIN,less,the target is not human,CHEMBL2311224 Bacterial DNA gyrase (Bacteria),1
+CHEMBL40,PHENOBARBITAL SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL405,AMPHETAMINE SULFATE,less,the target did not map to a gene,CHEMBL238 Sodium-dependent dopamine transporter (Homo sapiens),2
+CHEMBL4065616,REMDESIVIR,less,the target is not human,CHEMBL4303062 RNA-directed RNA polymerase L (Zaire ebolavirus (strain Mayinga-76) (ZEBOV) (Zaire Ebola virus)),2
+CHEMBL4066936,VERICIGUAT,none,the target did not map to a gene,CHEMBL2111348 Soluble guanylate cyclase (Homo sapiens),1
+CHEMBL407,FLUMAZENIL,none,the target did not map to a gene,CHEMBL2093872 GABA-A receptor; anion channel (Homo sapiens),1
+CHEMBL4101807,VOXELOTOR,none,"the target is a family, not one gene",CHEMBL2095168 Hemoglobin HbA (Homo sapiens),1
+CHEMBL414804,OXALIPLATIN,most,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL416,METHOXSALEN,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL416956,MEFLOQUINE HYDROCHLORIDE,less,no mechanism record in ChEMBL,,0
+CHEMBL417,EPIRUBICIN HYDROCHLORIDE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL427,MECHLORETHAMINE HYDROCHLORIDE,ambiguous,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL428880,CROMOGLICATE,less,no mechanism record in ChEMBL,,0
+CHEMBL4297503,BALOXAVIR MARBOXIL,none,the target is not human,CHEMBL1169598 Polymerase acidic protein (Influenza A virus (A/Puerto Rico/8/1934(H1N1))),2
+CHEMBL4297516,LURBINECTEDIN,ambiguous,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL4297528,RISDIPLAM,none,the target did not map to a gene,CHEMBL3826841 SMN2 pre-mRNA (Homo sapiens),1
+CHEMBL4297536,PATISIRAN SODIUM,none,the target did not map to a gene,CHEMBL4296221 Transthyretin mRNA (Homo sapiens),1
+CHEMBL4297566,CASIMERSEN,none,the target did not map to a gene,CHEMBL3826826 Dystrophin pre-mRNA (Homo sapiens),1
+CHEMBL4297585,TRIHEPTANOIN,none,a mechanism with no protein target,Supplement,1
+CHEMBL4297620,SOLRIAMFETOL HYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL4297762,GOLODIRSEN,none,the target did not map to a gene,CHEMBL3826826 Dystrophin pre-mRNA (Homo sapiens),1
+CHEMBL4297770,INOTERSEN SODIUM,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL4297779,LUMASIRAN SODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL4297862,BOTULINUM TOXIN TYPE A,none,the target did not map to a gene,CHEMBL2364159 Synaptosomal-associated protein 25 (Homo sapiens),1
+CHEMBL4302409,LUTETIUM LU 177 DOTATATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL437,SULFATHIAZOLE,most,the target is not human,CHEMBL2364668 Dihydropteroate synthase (Bacteria),1
+CHEMBL437765,RIFAMYCIN SODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL439,SULFADIAZINE,less,the target is not human,CHEMBL2364668 Dihydropteroate synthase (Bacteria),1
+CHEMBL44354,CEFTAZIDIME,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL444633,RIFABUTIN,less,the target is not human,CHEMBL2364672 Bacterial DNA-directed RNA polymerase (Bacteria),1
+CHEMBL44884,ETHAMBUTOL HYDROCHLORIDE,most,no mechanism record in ChEMBL,,0
+CHEMBL450449,TRABECTEDIN,ambiguous,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL454446,CEFDITOREN PIVOXIL,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL457547,MICAFUNGIN SODIUM,most,no mechanism record in ChEMBL,,0
+CHEMBL4594265,GIVOSIRAN SODIUM,less,the target did not map to a gene,CHEMBL4296741 5-aminolevulinate synthase mRNA (Homo sapiens),1
+CHEMBL462605,PITOLISANT HYDROCHLORIDE,none,the target did not map to a gene,CHEMBL264 Histamine H3 receptor (Homo sapiens),1
+CHEMBL46286,OMACETAXINE MEPESUCCINATE,ambiguous,a mechanism with no protein target,Protein synthesis inhibitor,1
+CHEMBL476,DACARBAZINE,most,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL487253,BENDAMUSTINE HYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL491571,DORIPENEM,ambiguous,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL498847,SECNIDAZOLE,ambiguous,the target is not human,CHEMBL2364041 DNA (Bacteria),1
+CHEMBL501122,CEFTAROLINE FOSAMIL,less,the target is not human,CHEMBL3512 Penicillin-binding protein 2a (Staphylococcus aureus),3
+CHEMBL506,PRIMAQUINE PHOSPHATE,none,no mechanism record in ChEMBL,,0
+CHEMBL507674,CEFOPERAZONE SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL5095052,INCLISIRAN SODIUM,less,the target did not map to a gene,CHEMBL4630662 PCSK9 mRNA (Homo sapiens),1
+CHEMBL514,LOMUSTINE,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL515,CHLORAMBUCIL,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL515408,MARIBAVIR,none,the target is not human,CHEMBL3833483 Serine/threonine-protein kinase BGLF4 (Epstein-Barr virus (strain GD1) (HHV-4) (Human herpesvirus 4)),2
+CHEMBL525076,ENFUVIRTIDE,ambiguous,the target is not human,CHEMBL2362987 Transmembrane glycoprotein gp41 (Human immunodeficiency virus),1
+CHEMBL528,CEFTIZOXIME SODIUM,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL529,AZITHROMYCIN,less,the target is not human,CHEMBL2363135 Bacterial 70S ribosome (Bacteria),1
+CHEMBL5314354,POLYMYXIN B SULFATE,none,no mechanism record in ChEMBL,,0
+CHEMBL5465559,NYSTATIN,none,the target is not human,CHEMBL2364028 Ergosterol (Candida albicans),1
+CHEMBL55,PENTAMIDINE ISETHIONATE,less,no mechanism record in ChEMBL,,0
+CHEMBL550348,DEFERASIROX,most,the target did not map to a gene,CHEMBL2363058 Iron (organism unknown),1
+CHEMBL556,DEFEROXAMINE MESYLATE,less,no mechanism record in ChEMBL,,0
+CHEMBL562,GRISEOFULVIN,most,the target is not human,CHEMBL2364703 Tubulin (Trichophyton),1
+CHEMBL56367,NIMESULIDE,most,no mechanism record in ChEMBL,,0
+CHEMBL57,NEVIRAPINE,most,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL572,NITROFURANTOIN,most,the target is not human,CHEMBL2364041 DNA (Bacteria),1
+CHEMBL573,NIACIN,most,no mechanism record in ChEMBL,,0
+CHEMBL584,NELFINAVIR MESYLATE,less,no mechanism record in ChEMBL,,0
+CHEMBL593,DELAVIRDINE MESYLATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL600,ACETYLCYSTEINE,none,a mechanism with no protein target,Glutathione precursor; Mycolytic,2
+CHEMBL602,CYSTEAMINE BITARTRATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL6067483,COLISTIMETHATE SODIUM,none,the target is not human,CHEMBL2364031 Cell membrane (Bacteria),1
+CHEMBL6067487,IVERMECTIN,less,the target is not human,CHEMBL2363050 Glutamate-gated chloride channel (Strongyloides stercoralis),2
+CHEMBL6067492,BLEOMYCIN SULFATE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL6067961,POLIDOCANOL,none,a mechanism with no protein target,Unknown,1
+CHEMBL6068331,COLESEVELAM HYDROCHLORIDE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL607400,BRIVARACETAM,none,the target did not map to a gene,CHEMBL1998 Synaptic vesicle glycoprotein 2A (Homo sapiens),1
+CHEMBL609,TRIENTINE HYDROCHLORIDE,none,no mechanism record in ChEMBL,,0
+CHEMBL614,PYRAZINAMIDE,less,the target is not human,CHEMBL2011 Fatty acid synthase (Mycobacterium tuberculosis),2
+CHEMBL615,PENICILLIN V POTASSIUM,none,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL638,VORICONAZOLE,most,the target is not human,CHEMBL1780 Lanosterol 14-alpha demethylase (Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)),1
+CHEMBL64,ISONIAZID,most,the target is not human,CHEMBL1849 Enoyl-[acyl-carrier-protein] reductase [NADH] (Mycobacterium tuberculosis),1
+CHEMBL64391,ITRACONAZOLE,most,the target is not human,CHEMBL1780 Lanosterol 14-alpha demethylase (Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)),1
+CHEMBL6622,ISOSORBIDE DINITRATE,none,the target did not map to a gene,CHEMBL2111348 Soluble guanylate cyclase (Homo sapiens),1
+CHEMBL666,FOSCARNET SODIUM,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL671,THIOTEPA,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL680,CEFACLOR,less,no mechanism record in ChEMBL,,0
+CHEMBL681,ETOMIDATE,none,the target did not map to a gene,CHEMBL2093872 GABA-A receptor; anion channel (Homo sapiens),1
+CHEMBL685,MEBENDAZOLE,less,the target is not human,CHEMBL2364704 Tubulin (Taeniidae),2
+CHEMBL689,MANNITOL,none,a mechanism with no protein target,Unknown,1
+CHEMBL702,PIPERACILLIN SODIUM,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL70927,DEFERIPRONE,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL713,ENTECAVIR,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL730,NITROGLYCERIN,none,the target did not map to a gene,CHEMBL2111348 Soluble guanylate cyclase (Homo sapiens),1
+CHEMBL76,CHLOROQUINE PHOSPHATE,less,no mechanism record in ChEMBL,,0
+CHEMBL771,CYCLOSERINE,ambiguous,the target is not human,CHEMBL2030 D-alanine--D-alanine ligase (Mycobacterium tuberculosis),2
+CHEMBL8,CIPROFLOXACIN HYDROCHLORIDE,most,the target is not human,CHEMBL2311224 Bacterial DNA gyrase (Bacteria),2
+CHEMBL802,MINOXIDIL,none,"the target is a family, not one gene","CHEMBL2095198 Sulfonylurea receptor 2, Kir6.2 (Homo sapiens)",1
+CHEMBL81,RALOXIFENE HYDROCHLORIDE,less,the target did not map to a gene,CHEMBL206 Estrogen receptor (Homo sapiens),1
+CHEMBL810,TEMOZOLOMIDE,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL819,OXACILLIN SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL820,BUSULFAN,most,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL822,TERBINAFINE HYDROCHLORIDE,most,the target is not human,CHEMBL2364679 Squalene monooxygenase (Trichophyton),1
+CHEMBL83,TAMOXIFEN CITRATE,most,no mechanism record in ChEMBL,,0
+CHEMBL852,MELPHALAN,less,the target did not map to a gene,CHEMBL2311221 DNA (Homo sapiens),1
+CHEMBL863,L-CYSTEINE,ambiguous,no mechanism record in ChEMBL,,0
+CHEMBL871,ETIDRONATE DISODIUM,none,no mechanism record in ChEMBL,,0
+CHEMBL88,CYCLOPHOSPHAMIDE,less,no mechanism record in ChEMBL,,0
+CHEMBL880,FAMCICLOVIR,ambiguous,the target is not human,CHEMBL1872 DNA polymerase catalytic subunit (Herpes simplex virus (type 1 / strain 17)),1
+CHEMBL885,EMTRICITABINE,ambiguous,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL891,CLOXACILLIN SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL893,DICLOXACILLIN SODIUM,less,no mechanism record in ChEMBL,,0
+CHEMBL9,NORFLOXACIN,less,the target is not human,CHEMBL2363076 Topoisomerase IV (Bacteria),2
+CHEMBL920,CHOLINE C-11,none,no mechanism record in ChEMBL,,0
+CHEMBL922,ADEFOVIR DIPIVOXIL,less,the target is not human,CHEMBL2362994 DNA polymerase/reverse transcriptase (Hepatitis B virus),1
+CHEMBL927,CEFDINIR,less,the target is not human,CHEMBL2354204 Bacterial penicillin-binding protein (Bacteria),1
+CHEMBL930,L-GLUTAMINE,ambiguous,a mechanism with no protein target,Unknown,1
+CHEMBL940,GABAPENTIN,less,the target did not map to a gene,CHEMBL2363032 Voltage-gated calcium channel (Homo sapiens),1
+CHEMBL942,BISACODYL,none,a mechanism with no protein target,Unknown,1
+CHEMBL95889,BETAINE,none,"the target is a family, not one gene",CHEMBL3391661 Betaine-homocysteine S-methyltransferase (Homo sapiens),1
+CHEMBL976,PRAZIQUANTEL,ambiguous,the target is not human,CHEMBL2363079 Voltage-activated calcium channel beta 1 subunit (Schistosoma mansoni),2
+CHEMBL980,GUAIFENESIN,none,a mechanism with no protein target,Unknown,1
+CHEMBL991,STAVUDINE,most,the target is not human,CHEMBL247 Human immunodeficiency virus type 1 reverse transcriptase (Human immunodeficiency virus 1),1
+CHEMBL996,CEFOXITIN SODIUM,ambiguous,no mechanism record in ChEMBL,,0

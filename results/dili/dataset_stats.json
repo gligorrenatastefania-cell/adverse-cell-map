@@ -1,0 +1,9 @@
+{
+ "rows": 1085,
+ "groups": 560,
+ "largest_group": 103,
+ "largest_group_share": 0.09493087557603687,
+ "grouping": "generic scaffold (protocol fallback)",
+ "largest_component": 501,
+ "largest_component_share": 0.46175115207373274
+}

@@ -1,0 +1,8 @@
+{
+ "featurised": 1085,
+ "no_smiles": 132,
+ "unparsable": 0,
+ "bits": 1024,
+ "radius": 2,
+ "descriptors": 20
+}
