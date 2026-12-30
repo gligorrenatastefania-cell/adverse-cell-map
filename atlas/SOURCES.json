@@ -1,0 +1,83 @@
+{
+ "dilirank": {
+  "bytes": 110076,
+  "description": "FDA DILIrank, drug-induced liver injury concern classes",
+  "file": "dilirank.xlsx",
+  "retrieved_utc": "2026-12-30T17:23:37Z",
+  "sha256": "1ca1352ff727af68e68e250eae2ed775bca8492335140ac0afd2233248694993",
+  "url": "https://www.fda.gov/media/113052/download?attachment",
+  "version": "DILIrank as published by the FDA LTKB (version 2 sheet)"
+ },
+ "hpa_main": {
+  "bytes": 7225618,
+  "description": "Human Protein Atlas, one row per gene: specificity, protein class, evidence",
+  "file": "proteinatlas.tsv.zip",
+  "retrieved_utc": "2026-12-30T17:22:23Z",
+  "sha256": "10a737f01ee0bf87bed25a7aefa50d979ea450b4ba87275e0231621783eea064",
+  "url": "https://www.proteinatlas.org/download/proteinatlas.tsv.zip",
+  "version": "HPA release as published on the download page"
+ },
+ "hpa_single_cell": {
+  "bytes": 16426358,
+  "description": "Human Protein Atlas, RNA expression per single cell type (nCPM)",
+  "file": "rna_single_cell_type.tsv.zip",
+  "retrieved_utc": "2026-12-30T17:23:02Z",
+  "sha256": "2fdc5094f0182400e6a611ddf66b1251a4c703e45ae0ef72196fae62452160de",
+  "url": "https://www.proteinatlas.org/download/tsv/rna_single_cell_type.tsv.zip",
+  "version": "HPA release as published on the download page"
+ },
+ "hpa_tissue": {
+  "bytes": 5293680,
+  "description": "Human Protein Atlas, consensus RNA expression per tissue (nTPM)",
+  "file": "rna_tissue_consensus.tsv.zip",
+  "retrieved_utc": "2026-12-30T17:22:59Z",
+  "sha256": "1238e89fb1094c031db0b44cba9ed97e69f2465bdcc9065d13771fd05414108b",
+  "url": "https://www.proteinatlas.org/download/tsv/rna_tissue_consensus.tsv.zip",
+  "version": "HPA release as published on the download page"
+ },
+ "ot_drug_warning": {
+  "bytes": 167589,
+  "description": "Open Targets, black-box warnings and withdrawals by toxicity class",
+  "file": "ot/drug_warning.parquet",
+  "retrieved_utc": "2026-12-30T17:22:07Z",
+  "sha256": "3b1d1142ac36ad46082c7139768bb8935018d12e89611cd18e06c534e6096dd3",
+  "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/drug_warning/00000000.parquet",
+  "version": "Open Targets Platform 26.12"
+ },
+ "ot_mechanism": {
+  "bytes": 433290,
+  "description": "Open Targets, drug mechanism of action with the action type",
+  "file": "ot/drug_mechanism_of_action.parquet",
+  "retrieved_utc": "2026-12-30T17:21:59Z",
+  "sha256": "7372be5218a54be4b723656b897c52707493a22439e34a6460cd63e8e3f53789",
+  "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/drug_mechanism_of_action/00000000.parquet",
+  "version": "Open Targets Platform 26.12"
+ },
+ "ot_target_safety": {
+  "bytes": 138930,
+  "description": "Open Targets, curated target safety liabilities, with the organ affected",
+  "file": "ot/target_safety_event.parquet",
+  "retrieved_utc": "2026-12-30T17:21:40Z",
+  "sha256": "779389ca9fda8fac9e4b3d1a684433c9b2ca60b3cc4f4742012e7322fc08106b",
+  "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/target_safety_event/00000000.parquet",
+  "version": "Open Targets Platform 26.12"
+ },
+ "reactome": {
+  "bytes": 119565451,
+  "description": "Reactome, UniProt to pathway at all levels",
+  "file": "UniProt2Reactome_All_Levels.txt",
+  "retrieved_utc": "2026-12-30T17:22:30Z",
+  "sha256": "8729a94ab934c95cdc062fe6feaf9ebae90f3b29a5cb475bf4a380d4a9ef7d6f",
+  "url": "https://reactome.org/download/current/UniProt2Reactome_All_Levels.txt",
+  "version": "Reactome current release at the date of retrieval"
+ },
+ "string": {
+  "bytes": 83164437,
+  "description": "STRING, human protein-protein links with confidence scores",
+  "file": "9606.protein.links.v12.0.txt.gz",
+  "retrieved_utc": "2026-12-30T17:22:36Z",
+  "sha256": "3e22f32572211aa341d5b4bd08d30c32e693e294603202120936872f87719d4f",
+  "url": "https://stringdb-downloads.org/download/protein.links.v12.0/9606.protein.links.v12.0.txt.gz",
+  "version": "STRING v12.0"
+ }
+}

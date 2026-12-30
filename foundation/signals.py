@@ -23,9 +23,9 @@ import duckdb
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 sys.path.insert(0, HERE)
-from advcell.pharmacovigilance import ror_prr          # noqa: E402
+from advcell.pharmacovigilance import is_signal, ror_prr  # noqa: E402
 from build_quarter import configure                    # noqa: E402
-from event_mapping import classify                     # noqa: E402
+from event_mapping import classify, event_nature       # noqa: E402
 
 SUSPECT_ROLES = ("primary_suspect", "secondary_suspect", "interacting")
 MIN_CASES = 3          # the usual floor for a screening signal
@@ -36,15 +36,20 @@ def load(con, parquet_dir):
         con.execute(f"""CREATE OR REPLACE TEMP TABLE {name} AS
                         SELECT * FROM read_parquet('{parquet_dir}/{name}.parquet')""")
     con.execute("""CREATE OR REPLACE TEMP TABLE event_organ
-                   (event_term VARCHAR, organ VARCHAR, bucket VARCHAR, kind VARCHAR)""")
+                   (event_term VARCHAR, organ VARCHAR, bucket VARCHAR,
+                    kind VARCHAR, nature VARCHAR)""")
     terms = con.execute("SELECT DISTINCT event_term FROM reactions").fetchall()
     rows = []
     for (t,) in terms:
         organs, kind = classify(t)
-        # the primary analysis uses a term that names exactly one system
-        organ = organs[0] if kind == "organ" and len(organs) == 1 else None
-        rows.append((t, organ, "|".join(organs), kind))
-    con.executemany("INSERT INTO event_organ VALUES (?, ?, ?, ?)", rows)
+        nature = event_nature(t)
+        # the primary analysis uses a term that names exactly one system AND is
+        # an adverse reaction: a gastroscopy names the gut, a normal liver test
+        # names the liver, and neither is an effect of a drug
+        organ = (organs[0] if kind == "organ" and len(organs) == 1
+                 and nature == "adverse_event" else None)
+        rows.append((t, organ, "|".join(organs), kind, nature))
+    con.executemany("INSERT INTO event_organ VALUES (?, ?, ?, ?, ?)", rows)
     return len(terms)
 
 
@@ -83,14 +88,20 @@ def _signals(con, exposure, target, key_sql, out_table):
         c = n_event - a
         d = n_total - n_drug - c
         m = ror_prr(a, b, c, d)
+        # EVALUATED is not the same as POSITIVE: every pair with enough cases
+        # gets a ROR, but only some meet the screening rule (>= 3 cases and a
+        # lower limit above 1). Both counts are reported, and the flag travels
+        # with the row so no reader can mistake one for the other.
         out.append((chembl_id, key, a, b, c, d,
-                    m.ror, m.ror_low, m.ror_high, m.prr, m.prr_low, m.prr_high))
+                    m.ror, m.ror_low, m.ror_high, m.prr, m.prr_low, m.prr_high,
+                    is_signal(m)))
     con.execute(f"""CREATE OR REPLACE TEMP TABLE {out_table}
                     (chembl_id VARCHAR, key VARCHAR, a BIGINT, b BIGINT, c BIGINT, d BIGINT,
                      ror DOUBLE, ror_low DOUBLE, ror_high DOUBLE,
-                     prr DOUBLE, prr_low DOUBLE, prr_high DOUBLE)""")
-    con.executemany(f"INSERT INTO {out_table} VALUES ({', '.join('?' * 12)})", out)
-    return len(out)
+                     prr DOUBLE, prr_low DOUBLE, prr_high DOUBLE,
+                     is_screening_signal BOOLEAN)""")
+    con.executemany(f"INSERT INTO {out_table} VALUES ({', '.join('?' * 13)})", out)
+    return len(out), sum(1 for r in out if r[-1])
 
 
 def build(parquet_dir, out_dir):
@@ -99,6 +110,11 @@ def build(parquet_dir, out_dir):
     stats = {"distinct_event_terms": load(con, parquet_dir)}
     stats["event_terms_mapped"] = con.execute(
         "SELECT count(*) FROM event_organ WHERE organ IS NOT NULL").fetchone()[0]
+    for nature in ("adverse_event", "procedure", "normal_finding",
+                   "investigation", "not_an_event"):
+        stats[f"event_mentions_{nature}"] = con.execute(f"""
+            SELECT count(*) FROM reactions r JOIN event_organ e USING (event_term)
+            WHERE e.nature = '{nature}'""").fetchone()[0]
     for kind in ("organ", "non_organ", "ambiguous", "unmapped"):
         stats[f"event_mentions_{kind}"] = con.execute(f"""
             SELECT count(*) FROM reactions r JOIN event_organ e USING (event_term)
@@ -118,12 +134,13 @@ def build(parquet_dir, out_dir):
     stats["drugs_as_suspect"] = con.execute(
         "SELECT count(DISTINCT chembl_id) FROM exposure_suspect").fetchone()[0]
 
-    stats["drug_event_signals_suspect"] = _signals(
-        con, "exposure_suspect", "reactions", "event_term", "drug_event_suspect")
-    stats["drug_organ_signals_suspect"] = _signals(
-        con, "exposure_suspect", "case_organs", "organ", "drug_organ_suspect")
-    stats["drug_organ_signals_concomitant"] = _signals(
-        con, "exposure_concomitant", "case_organs", "organ", "drug_organ_concomitant")
+    for label, exposure, target, key in (
+            ("drug_event_suspect", "exposure_suspect", "reactions", "event_term"),
+            ("drug_organ_suspect", "exposure_suspect", "case_organs", "organ"),
+            ("drug_organ_concomitant", "exposure_concomitant", "case_organs", "organ")):
+        evaluated, positive = _signals(con, exposure, target, key, label)
+        stats[f"{label}_pairs_evaluated"] = evaluated
+        stats[f"{label}_pairs_screening_positive"] = positive
 
     for name in ("drug_event_suspect", "drug_organ_suspect", "drug_organ_concomitant",
                  "event_organ"):

@@ -11,6 +11,7 @@ The indication stratum is the important one: a case is dropped when the drug's
 own reported indication names the SAME organ system as the event, because there
 the report cannot tell a treated disease from a caused one.
 """
+import csv
 import json
 import os
 import sys
@@ -22,8 +23,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, HERE)
 from advcell.organs import ORGAN_TISSUES                  # noqa: E402
-from statistics_v22 import (grouped_bootstrap, target_groups,  # noqa: E402
-                            MIN_CASES, N_BOOT)
+from statistics_v22 import (grouped_bootstrap, paired_difference,  # noqa: E402
+                            target_groups, MIN_CASES, N_BOOT)
 
 ORGANS = list(ORGAN_TISSUES)
 SUSPECT = ("primary_suspect", "secondary_suspect", "interacting")
@@ -102,7 +103,7 @@ def main(parquet_dir, cache):
         "filed in 2026": dict(case_filter="AND c.fda_dt LIKE '2026%'"),
     }
 
-    report = {}
+    report, exported = {}, {}
     for label, kwargs in strata.items():
         # concomitant has no suspect restriction: it replaces it
         if label == "concomitant only":
@@ -118,6 +119,7 @@ def main(parquet_dir, cache):
             entry["per_organ"][organ] = {"rho": point, "ci_low": lo, "ci_high": hi,
                                          "n": len(pairs)}
         report[label] = entry
+        exported[label] = frac
         print(f"{label} ({len(shared)} drugs)")
         for organ in ("hepatic", "haematologic", "skin", "gastro", "ocular",
                       "respiratory", "cardiac"):
@@ -129,9 +131,73 @@ def main(parquet_dir, cache):
                   f"[{e['ci_low']:+6.3f},{e['ci_high']:+6.3f}]{flag}")
         print()
 
+    # ---- the role comparison, paired per drug and corrected for 11 organs --
+    # v2.2 compared two independent intervals, which is not a test of their
+    # difference. These are paired on the same drugs and the same target sets,
+    # and the two-sided bootstrap p value is corrected by Holm across organs.
+    pairs = {}
+    frac_primary = fractions(con, where_exposure="AND d.role = 'primary_suspect'")
+    frac_conc = fractions(con, roles=("concomitant",))
+    rows_out = []
+    for organ in ORGANS:
+        both = []
+        for cid in old:
+            if cid not in groups or cid not in frac_primary or cid not in frac_conc:
+                continue
+            s_ = old[cid]["score"].get(organ)
+            if s_ is None:
+                continue
+            both.append((groups[cid], s_,
+                         frac_primary[cid]["frac"].get(organ, 0.0),
+                         frac_conc[cid]["frac"].get(organ, 0.0)))
+        point, lo, hi, p = paired_difference(both, n=N_BOOT, with_p=True)
+        pairs[organ] = {"difference_primary_minus_concomitant": point,
+                        "ci_low": lo, "ci_high": hi, "p_bootstrap": p,
+                        "n_drugs": len(both)}
+        rows_out.append((organ, point, lo, hi, p))
+
+    # Holm-Bonferroni over the organs tested at once
+    ordered = sorted((r for r in rows_out if r[4] is not None), key=lambda r: r[4])
+    m = len(ordered)
+    running = 0.0
+    for i, (organ, _pt, _lo, _hi, p) in enumerate(ordered):
+        adjusted = min(1.0, max(running, p * (m - i)))
+        running = adjusted
+        pairs[organ]["p_holm"] = adjusted
+    report["primary_suspect_minus_concomitant"] = pairs
+
+    print("primary suspect minus concomitant, paired per drug, "
+          "Holm-corrected over 11 organs:")
+    print(f"  {'organ':14s} {'difference':>11s} {'95% interval':>22s} "
+          f"{'p':>9s} {'p Holm':>9s}")
+    for organ in ORGANS:
+        e = pairs[organ]
+        if e["difference_primary_minus_concomitant"] is None:
+            continue
+        print(f"  {organ:14s} {e['difference_primary_minus_concomitant']:+11.3f} "
+              f"[{e['ci_low']:+8.3f},{e['ci_high']:+8.3f}] "
+              f"{e['p_bootstrap']:>9.4f} {e.get('p_holm', float('nan')):>9.4f}")
+
+    export = os.path.join(ROOT, "results", "stratified_input.csv")
+    with open(export, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["chembl_id", "target_set_id", "stratum", "organ",
+                    "expression_score", "case_fraction", "cases_in_stratum"])
+        for label, frac in exported.items():
+            for cid, entry in frac.items():
+                if cid not in groups or cid not in old:
+                    continue
+                for organ in ORGANS:
+                    score = old[cid]["score"].get(organ)
+                    if score is None:
+                        continue
+                    w.writerow([cid, groups[cid], label, organ, score,
+                                entry["frac"].get(organ, 0.0), entry["n"]])
+    print(f"stratified input written to {export}")
+
     path = os.path.join(ROOT, "results", "stratified.json")
     json.dump(report, open(path, "w"), indent=1)
-    print(f"written to {path}  (* = interval excludes zero)")
+    print(f"\nwritten to {path}  (* = interval excludes zero)")
 
 
 if __name__ == "__main__":

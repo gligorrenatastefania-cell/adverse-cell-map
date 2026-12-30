@@ -1,16 +1,16 @@
 {
  "by_match_type": {
-  "exact": 4470,
-  "unmatched": 48047,
-  "ambiguous": 84,
-  "salt_stripped": 367
+  "exact": 16348,
+  "unmatched": 429905,
+  "ambiguous": 436,
+  "salt_stripped": 2186
  },
  "mentions_by_match_type": {
-  "exact": 5053292,
-  "unmatched": 321580,
-  "ambiguous": 17306,
-  "salt_stripped": 17421
+  "exact": 62306259,
+  "unmatched": 4311408,
+  "ambiguous": 190923,
+  "salt_stripped": 154540
  },
- "matched_sharing_no_word": 807,
- "ambiguous_names_in_chembl": 121
+ "matched_sharing_no_word": 8877,
+ "ambiguous_names_in_chembl": 129
 }

@@ -332,3 +332,62 @@ def organ_of(term):
     """
     organs = organs_of(term)
     return organs[0] if len(organs) == 1 else None
+
+# ---------------------------------------------------------------------------
+# The second axis, added in v2.3: WHERE the event is (above) is a different
+# question from WHETHER it is an adverse reaction at all. A gastroscopy names
+# the gut; a normal liver function test names the liver; neither is an adverse
+# effect of a drug. Counting them as organ events inflates exactly the organs
+# that get investigated most.
+NATURE_TERMS = {
+    "procedure": [
+        "SCOPY", "BIOPSY", "SURGERY", "SURGICAL", "OPERATION", "TRANSPLANT",
+        "DIALYSIS", "CATHETER", "STENT", "INTUBATION", "VENTILATION",
+        "RESUSCITATION", "TRANSFUSION", "IMPLANT", "RESECTION", "AMPUTATION",
+        "EXCISION", "ANAESTHESIA", "ANESTHESIA", "CHEMOTHERAPY", "RADIOTHERAPY",
+        "SCAN", "RADIOGRAPH", "ULTRASOUND", "MAGNETIC RESONANCE", "TOMOGRAPHY",
+        "ANGIOGRAM", "ANGIOGRAPHY", "ENDOSCOPY", "COLONOSCOPY", "GASTROSCOPY",
+        "INJECTION", "INFUSION", "VACCINATION", "IMMUNISATION", "IMMUNIZATION",
+        "CARDIOVERSION", "PACEMAKER", "HOSPITALISATION", "HOSPITALIZATION"],
+    "normal_finding": [
+        "NORMAL", "WITHIN NORMAL", "NEGATIVE", "UNREMARKABLE", "NO ADVERSE EVENT",
+        "NOT APPLICABLE", "NO SIGNIFICANT"],
+    "investigation": [
+        "TEST", "INVESTIGATION", "MEASUREMENT", "SCREENING", "MONITORING",
+        "LABORATORY", "ASSAY", "COUNT", "LEVEL", "SAMPLE"],
+}
+_NORMAL_RE = re.compile(r"(?<![A-Z])(NORMAL|NEGATIVE|UNREMARKABLE)\b")
+_ABNORMAL = ("INCREASED", "DECREASED", "ABNORMAL", "RAISED", "REDUCED", "ELEVATED",
+             "PROLONGED", "LOW", "HIGH", "POSITIVE")
+_NATURE_PATTERNS = {nature: [_pattern(k) for k in kws]
+                    for nature, kws in NATURE_TERMS.items()}
+
+
+def event_nature(term):
+    """Is this an adverse reaction at all?
+
+    Returns 'adverse_event', 'procedure', 'normal_finding', 'investigation' or
+    'not_an_event'. Independent of the organ: a term can name the liver and
+    still not be an adverse effect. Only 'adverse_event' belongs in the primary
+    analysis; the rest are reported separately.
+    """
+    term = (term or "").upper().strip()
+    _organs, kind = classify(term)
+    if kind == "non_organ":
+        return "not_an_event"
+    if _NORMAL_RE.search(term) and not any(a in term for a in _ABNORMAL):
+        return "normal_finding"
+    for nature, pats in _NATURE_PATTERNS.items():
+        if nature == "normal_finding":
+            continue
+        if any(p.search(term) for p in pats):
+            # a measurement WITH a direction is a finding, not a bare test
+            if nature == "investigation" and any(a in term for a in _ABNORMAL):
+                continue
+            return nature
+    return "adverse_event"
+
+
+def is_adverse_organ_event(term):
+    """One organ, and an adverse reaction: what the primary analysis counts."""
+    return organ_of(term) is not None and event_nature(term) == "adverse_event"

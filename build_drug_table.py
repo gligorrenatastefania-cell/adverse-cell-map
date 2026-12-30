@@ -25,7 +25,7 @@ for m in approved:
     if not genes:
         continue
     d = drugs[cid]
-    d["name"] = d["name"] or (names.get(cid) or {}).get("name")
+    d["name"] = d["name"] or chembl.preferred_name(names.get(cid))
     for g in genes:
         d["targets"].append({"gene": g, "action": m["action_type"],
                              "sign": chembl.SIGN[m["action_type"]]})

@@ -127,3 +127,95 @@ drug than with the rest of the database. It is not a causal relation, not an
 incidence, and not a risk for any individual patient. Reporting is voluntary,
 biased by attention, indication and time on the market, and a drug's absence
 from a signal table is not evidence that it is safe.
+
+---
+
+## v2.3 — Phase 2 (biological atlas) and the v2.2 audit corrections — 2026-12-30
+
+### Decisions
+
+**2026-12-30 — agonist, antagonist and inhibitor are never pooled.** Every
+feature in the matrix is computed per action class. An unrecognised ChEMBL
+action type goes to `other` and is kept, because dropping it would silently
+remove drugs rather than mark them.
+
+**2026-12-30 — missing is not zero, and the matrix must be able to say which.**
+Every numeric feature carries an `*_observed` flag. A gene measured at zero
+nTPM in a tissue is evidence of absence there; a gene with no row in that
+source is not evidence of anything. Regression test:
+`test_a_measured_zero_and_a_missing_value_are_told_apart`.
+
+**2026-12-30 — the pancreas is counted as `endocrine`, not `gastro`.** It is
+both; the choice is arbitrary and is written down here rather than left in the
+code. Each tissue belongs to exactly one organ, and a test enforces it.
+
+**2026-12-30 — ototoxicity has no organ class in this project.** Open Targets
+toxicity classes map to an organ only where one of the twelve classes fits;
+otherwise they map to `None`. Inventing an organ would invent a label.
+
+**2026-12-30 — PubChem is recorded as missing, not quietly dropped.** Its PUG
+REST endpoint answered HTTP 503 on every attempt. A source that cannot be
+fetched reproducibly cannot go into a pinned manifest, so the report says so.
+
+**2026-12-30 — the DILIrank ambiguous class is not a negative.** The 354 drugs
+whose causality could not be determined carry their own label and are excluded
+from any positive/negative split. Her rule, and the one failure this project
+cannot afford: a model that reads "undetermined" as "safe".
+
+**2026-12-30 — the hepatic held-out split is assigned by target set, now,
+before any model exists**, so the pilot cannot be tuned against its own test
+set later. Only the group counts were printed; the outcomes of the held-out
+part were not read. 914 development, 303 held out, 801 target sets, seed
+20261230.
+
+**2026-12-30 — FAERS stays in the pilot table as an input of its own kind.**
+Columns are prefixed `faers_*`, kept apart from `feature_*` and `label_*`, and
+are to be ablated. The project's own pharmacovigilance output is not allowed to
+become its label.
+
+### Corrections
+
+**2026-12-30 — the normalisation audit had been computed on the old
+three-quarter build.** Regenerated over all 49 quarters: exact 93.0 % of
+62.3 M mentions, unmatched 6.4 %, refused as ambiguous 0.3 %, salt-stripped
+0.2 %.
+
+**2026-12-30 — a drug-organ pair with no signal row was given a ratio of
+1.0.** That is an imputation and it made the four measures look more alike than
+they are. Such pairs are now dropped and the per-organ complete counts printed.
+On identical pairs, ROR and PRR match the plain case fraction to three decimals
+in all eleven organs — H2 is refuted more cleanly than before.
+
+**2026-12-30 — evaluated pairs were being reported as signals.** The table now
+carries `is_screening_signal` and both counts are reported: 24,506 drug-organ
+pairs evaluated, 11,037 meeting the screening criterion.
+
+**2026-12-30 — a term naming an organ is not necessarily an adverse reaction
+of it.** `event_nature` separates adverse_event / procedure / normal_finding /
+investigation / not_an_event, and the organ column is filled only for an
+adverse event naming exactly one organ. LIVER TRANSPLANT and LIVER FUNCTION
+TEST NORMAL no longer count as hepatic reactions. 352,488 mentions are
+procedures, 12,812 explicitly normal results.
+
+**2026-12-30 — the role difference was neither paired nor corrected for
+multiple testing.** It is now computed paired per drug with a bootstrap p and
+Holm correction over eleven organs. Respiratory (+0.192, p Holm 0.011),
+hepatic (+0.170, 0.011) and haematologic (+0.139, 0.027) survive; gastro
+(+0.107) does not.
+
+**2026-12-30 — `fetch_chembl.py` wrote a flat `{id: name}` cache that the
+readers could not parse** (`'dict' object has no attribute 'upper'`). Both
+shapes are now accepted and the fetcher writes the nested one.
+
+**2026-12-30 — the DILIrank spreadsheet reader read the wrong columns twice.**
+A rich-text shared string holds several `<t>` elements, and counting those
+instead of `<si>` shifted every later index, so the header came back as a drug
+name; and the published file has a title row above the header. Both are
+regression-tested.
+
+### Pinned sources added in this version
+
+Open Targets Platform **26.12**, STRING **v12.0**, HPA consensus tissue RNA and
+single-cell RNA, HPA main table, Reactome current release
+(`UniProt2Reactome_All_Levels`), FDA **DILIrank version 2**. URL, bytes,
+SHA-256 and retrieval time for each are in `atlas/SOURCES.json`.

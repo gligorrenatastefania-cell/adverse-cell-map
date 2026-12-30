@@ -38,6 +38,18 @@ def mechanisms(cache_dir):
     return json.load(open(p))
 
 
+def preferred_name(entry):
+    """The preferred name from either cache shape.
+
+    The cache has been written two ways: {id: {"name": ..., "type": ...}} by
+    this module and {id: name} by foundation/fetch_chembl.py. Both are read
+    here so that whichever script filled the cache, the other still works.
+    """
+    if entry is None:
+        return None
+    return entry.get("name") if isinstance(entry, dict) else entry
+
+
 def drug_names(cache_dir):
     p = os.path.join(cache_dir, "drug_names.json")
     if not os.path.exists(p):

@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 from advcell.chembl import _paginate                      # noqa: E402
 
 FIELDS = ("molecule_chembl_id,pref_name,molecule_synonyms,molecule_hierarchy,"
-          "max_phase")
+          "max_phase,molecule_type")
 
 
 def build(cache_dir, max_phase=4):
@@ -51,7 +51,8 @@ def build(cache_dir, max_phase=4):
         if all_names:
             synonyms[cid] = sorted({n.strip() for n in all_names if n and n.strip()})
         if pref:
-            names[cid] = pref
+            # the shape the rest of the project reads: {"name": ..., "type": ...}
+            names[cid] = {"name": pref, "type": m.get("molecule_type")}
         hierarchy = m.get("molecule_hierarchy") or {}
         parent = hierarchy.get("parent_chembl_id")
         if parent and parent != cid:

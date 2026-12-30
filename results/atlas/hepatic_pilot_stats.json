@@ -1,0 +1,15 @@
+{
+ "dilirank_rows": 1336,
+ "matched_to_chembl": 1302,
+ "rows_written": 1217,
+ "concern_counts": {
+  "most": 201,
+  "none": 401,
+  "less": 348,
+  "ambiguous": 352
+ },
+ "with_open_targets_warning": 100,
+ "with_a_faers_hepatic_signal": 1100,
+ "held_out_target_sets": 200,
+ "note": "ambiguous DILIrank drugs are NOT negatives; the held-out split is assigned by target set and its outcomes were not read"
+}

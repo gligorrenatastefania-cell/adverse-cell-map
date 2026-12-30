@@ -18,6 +18,7 @@ given its own paired interval over the same groups.
 
 No measure here is a causal claim or a patient-level risk.
 """
+import csv
 import json
 import math
 import os
@@ -113,7 +114,7 @@ def grouped_bootstrap(pairs, groups, n=N_BOOT, seed=SEED):
     return point, lo, hi
 
 
-def paired_difference(rows, n=N_BOOT, seed=SEED):
+def paired_difference(rows, n=N_BOOT, seed=SEED, with_p=False):
     """Interval for rho(a) - rho(b) on the same drugs, resampling target sets.
 
     rows: list of (group_id, score, y_a, y_b). Both correlations are computed
@@ -125,7 +126,7 @@ def paired_difference(rows, n=N_BOOT, seed=SEED):
         by_group.setdefault(g, []).append((x, ya, yb))
     keys = list(by_group)
     if len(keys) < 10:
-        return None, None, None
+        return (None, None, None, None) if with_p else (None, None, None)
 
     def rhos(pick):
         xs = [t for g in pick for t in by_group[g]]
@@ -140,8 +141,15 @@ def paired_difference(rows, n=N_BOOT, seed=SEED):
              (rhos([keys[rng.randrange(len(keys))] for _ in keys]) for _ in range(n))
              if d is not None]
     draws.sort()
-    return (point, draws[int(0.025 * len(draws))],
-            draws[min(len(draws) - 1, int(0.975 * len(draws)))])
+    lo = draws[int(0.025 * len(draws))]
+    hi = draws[min(len(draws) - 1, int(0.975 * len(draws)))]
+    if not with_p:
+        return point, lo, hi
+    # two-sided bootstrap p: how often the resampled difference falls on the
+    # other side of zero from the point estimate
+    side = sum(1 for d in draws if (d <= 0 if point > 0 else d >= 0))
+    p = min(1.0, 2 * (side + 1) / (len(draws) + 1))
+    return point, lo, hi, p
 
 
 def top1_by_measure(shared, old, frac, ror, prr):
@@ -179,27 +187,46 @@ def main(parquet_dir, cache):
     n_groups = len({groups[c] for c in shared})
     print(f"drugs comparable: {len(shared):,}  distinct target sets: {n_groups:,}\n")
 
-    def series(organ, source):
+    def series(organ, source, pairs_only=True):
+        """One (drug, organ) series.
+
+        A drug with no signal row for this organ has no ROR and no PRR. v2.2
+        filled those in with 1.0, which is an imputation, and it put the four
+        measures on different sets of drugs. Now a drug is used only when ALL
+        FOUR measures exist for it, so H2 is tested on identical pairs. The
+        drugs dropped this way are counted and reported.
+        """
         out = []
         for cid in shared:
             s = old[cid]["score"].get(organ)
             if s is None:
                 continue
-            if source == "mentions":
-                y = old[cid]["frac"].get(organ)
-            elif source == "case_fraction":
-                y = frac[cid].get(organ, 0.0)
-            elif source == "ror":
-                y = ror.get(cid, {}).get(organ, 1.0)
-            else:
-                y = prr.get(cid, {}).get(organ, 1.0)
+            values = {
+                "mentions": old[cid]["frac"].get(organ),
+                "case_fraction": frac[cid].get(organ, 0.0),
+                "ror": ror.get(cid, {}).get(organ),
+                "prr": prr.get(cid, {}).get(organ),
+            }
+            if pairs_only and any(v is None for v in values.values()):
+                continue
+            y = values[source]
             if y is None:
                 continue
             out.append((cid, groups[cid], s, y))
         return out
 
     report = {"n_drugs": len(shared), "n_target_groups": n_groups,
-              "n_bootstrap": N_BOOT, "per_organ": {}}
+              "n_bootstrap": N_BOOT, "per_organ": {},
+              "note": ("every measure is computed on the same (drug, organ) "
+                       "pairs: a pair with no signal row has no ROR, and is "
+                       "dropped rather than imputed")}
+    print("drugs per organ with all four measures present "
+          "(the rest have no signal row for that organ):")
+    for organ in ORGANS:
+        complete = len(series(organ, "mentions"))
+        scored = len(series(organ, "mentions", pairs_only=False))
+        print(f"  {organ:14s} {complete:5d} of {scored:5d}")
+    print()
     print(f"{'organ':14s} " + " ".join(f"{m:>22s}" for m in
           ("mentions (v2)", "case fraction (v2.1)", "ROR", "PRR")))
     for organ in ORGANS:
@@ -230,6 +257,28 @@ def main(parquet_dir, cache):
         print(f"  {organ:14s} {d['difference']:+6.3f} "
               f"[{d['ci_low']:+6.3f},{d['ci_high']:+6.3f}]"
               f"{'' if crosses else '   <- excludes zero'}")
+
+    # ---- the table every interval in this report is computed from ---------
+    # Without it the bootstrap cannot be reproduced: the audit needs the score,
+    # the four measures and the target-set id for each drug, in one file.
+    export = os.path.join(ROOT, "results", "bootstrap_input.csv")
+    with open(export, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["chembl_id", "target_set_id", "organ", "expression_score",
+                    "mentions_fraction", "case_fraction", "ror", "prr",
+                    "all_four_present"])
+        for organ in ORGANS:
+            for cid in shared:
+                score = old[cid]["score"].get(organ)
+                if score is None:
+                    continue
+                values = (old[cid]["frac"].get(organ),
+                          frac[cid].get(organ, 0.0),
+                          ror.get(cid, {}).get(organ),
+                          prr.get(cid, {}).get(organ))
+                w.writerow([cid, groups[cid], organ, score, *values,
+                            all(v is not None for v in values)])
+    print(f"bootstrap input written to {export}")
 
     path = os.path.join(ROOT, "results", "statistics_v22.json")
     json.dump(report, open(path, "w"), indent=1)

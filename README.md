@@ -107,6 +107,25 @@ which patients receive which drugs.
 A disproportionality signal is not a causal relation and not a risk for any
 individual patient.
 
+## Phase 2: the biological atlas (`atlas/`)
+
+A reproducible matrix of **241,945 gene-organ rows** and **19,476 drug-organ-action-class
+rows**, built from pinned releases of the Human Protein Atlas, Open Targets
+Platform 26.12, STRING v12.0, Reactome, ChEMBL and CELLxGENE. Agonist,
+antagonist and inhibitor effects are kept apart; every feature carries its
+provenance (`atlas/FEATURES.md`) and an `observed` flag, so a gene *measured at
+zero* in a tissue is never confused with a gene that was never measured. The
+vascular layer, reported without a score in v2, now has one.
+
+The hepatic slice was built first: `results/atlas/hepatic_pilot.csv` joins 1,217
+drugs to the FDA's **DILIrank v2** (217 most concern / 351 less / 414 none /
+**354 ambiguous, which are not negatives**) and to Open Targets hepatotoxicity
+warnings. The held-out split is already assigned, by target set, and its
+outcomes have not been read. **No model is trained in this version.**
+
+Report: `atlas/REPORT_PHASE2.md`, which also documents the seven corrections
+made to the Phase 1 results in v2.3.
+
 ## What the pipeline does
 
 | step | source | what comes out |
@@ -156,11 +175,15 @@ that the drug caused the event. Nothing here is a causal claim, and the field is
 
 ```sh
 pip install -r requirements.txt
-make            # the whole pipeline, cached in ./data
-make test       # unit tests
+make            # everything: v2, the data foundation and the atlas
+make foundation # Phase 1 only (downloads 49 FAERS quarters, ~12 GB)
+make atlas      # Phase 2 only (HPA, Open Targets, STRING, Reactome, DILIrank)
+make test       # 68 unit and regression tests
 ```
 
-The first full run takes a few hours, most of it waiting on ChEMBL.
+The first full run takes a few hours, most of it waiting on ChEMBL and on the
+FAERS archives. `make atlas` alone takes about forty minutes. Memory: the FAERS
+stages need `DUCKDB_MEMORY` set below the machine's RAM (6 GB works on 15 GB).
 
 ## Limitations
 
@@ -184,6 +207,15 @@ These are the ones I know about and have not fixed.
   single well-annotated target.
 
 ## Data sources
+
+Phase 2 adds, with URL, byte count and SHA-256 pinned in `atlas/SOURCES.json`:
+Human Protein Atlas (consensus tissue RNA, single-cell RNA, main table), Open
+Targets Platform **26.12** (`target_safety_event`, `drug_warning`,
+`drug_mechanism_of_action`), STRING **v12.0**, Reactome
+(`UniProt2Reactome_All_Levels`) and the FDA's **DILIrank version 2**. PubChem is
+not integrated: its REST endpoint answered 503, and a source that cannot be
+fetched reproducibly does not belong in a pinned manifest.
+
 
 [CZ CELLxGENE Discover](https://cellxgene.cziscience.com/) ·
 [ChEMBL](https://www.ebi.ac.uk/chembl/) ·

@@ -1,0 +1,54 @@
+{
+ "hpa_tissue_rows": 241944,
+ "hpa_cell_rows": 201038,
+ "hpa_cell_types_unmapped": 130,
+ "string_genes": 16201,
+ "reactome_genes": 11351,
+ "cxg_rows": 11160,
+ "gene_organ_rows": 241945,
+ "drug_organ_rows": 19476,
+ "coverage": {
+  "hpa_tissue_ntpm_max": {
+   "observed": 241944,
+   "of": 241945,
+   "observed_share": 0.999995866829238,
+   "observed_and_zero": 32709
+  },
+  "hpa_tissue_share": {
+   "observed": 237516,
+   "of": 241945,
+   "observed_share": 0.9816941866953233,
+   "observed_and_zero": 28281
+  },
+  "hpa_cell_ncpm_max": {
+   "observed": 201038,
+   "of": 241945,
+   "observed_share": 0.8309243836409101,
+   "observed_and_zero": 39219
+  },
+  "cxg_percentile": {
+   "observed": 11160,
+   "of": 241945,
+   "observed_share": 0.046126185703362334,
+   "observed_and_zero": 0
+  },
+  "string_partners": {
+   "observed": 190584,
+   "of": 241945,
+   "observed_share": 0.7877162164954845,
+   "observed_and_zero": 0
+  },
+  "string_partners_in_organ": {
+   "observed": 182701,
+   "of": 241945,
+   "observed_share": 0.7551344313790325,
+   "observed_and_zero": 0
+  },
+  "reactome_pathways": {
+   "observed": 136284,
+   "of": 241945,
+   "observed_share": 0.5632850441215979,
+   "observed_and_zero": 0
+  }
+ }
+}
