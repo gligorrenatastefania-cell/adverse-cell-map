@@ -1,0 +1,22 @@
+{
+ "BSEP (ABCB11)": {
+  "molecules_tested": 1503,
+  "activities": 2349,
+  "our_labelled_drugs": 527
+ },
+ "OATP1B1 (SLCO1B1)": {
+  "molecules_tested": 2247,
+  "activities": 2727,
+  "our_labelled_drugs": 259
+ },
+ "P-gp (ABCB1)": {
+  "molecules_tested": 1754,
+  "activities": 4018,
+  "our_labelled_drugs": 63
+ },
+ "MRP2 (ABCC2)": {
+  "molecules_tested": 883,
+  "activities": 1206,
+  "our_labelled_drugs": 313
+ }
+}
